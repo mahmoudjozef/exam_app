@@ -1,6 +1,7 @@
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/core/constants/app_validation.dart';
+import 'package:exam_app/core/routing/app_router.dart';
 import 'package:exam_app/core/theme/app_text_styles.dart';
 import 'package:exam_app/features/auth/presentation/cubit/login/login_events.dart';
 import 'package:exam_app/features/auth/presentation/cubit/login/login_state.dart';
@@ -25,9 +26,9 @@ class _LoginViewState extends State<LoginView> {
   final _rememberMe = ValueNotifier<bool>(false);
   @override
   void dispose() {
-    _emailCtrl;
-    _passwordCtrl;
-    _rememberMe;
+    _emailCtrl.dispose();
+    _passwordCtrl.dispose();
+    _rememberMe.dispose();
     super.dispose();
   }
 
@@ -43,11 +44,11 @@ class _LoginViewState extends State<LoginView> {
             listener: (context, state) {
               final s = state.loginStete;
               if (s.errorMessage != null) {
-                  ScaffoldMessenger.of(context)
-                      .showSnackBar(SnackBar(content: Text(s.errorMessage!)));
-                }
+                ScaffoldMessenger.of(context)
+                    .showSnackBar(SnackBar(content: Text(s.errorMessage!)));
+              }
               if (s.data != null) {
-                context.go('/Screentest');
+                context.go(AppRouter.testScreenRoute);
               }
             },
             child: Padding(
@@ -127,9 +128,10 @@ class _LoginViewState extends State<LoginView> {
                           TextSpan(
                             text: AppConstants.signUpTitle,
                             style: AppTextStyles.medium16PrimaryUnderline,
-                            recognizer: TapGestureRecognizer()..onTap = () {
-                              context.go('/SignupView');
-                            },
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                context.go(AppRouter.signInRoute);
+                              },
                           ),
                         ],
                       ),

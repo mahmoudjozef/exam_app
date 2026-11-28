@@ -14,6 +14,7 @@ class LoginViewmodel extends Cubit<LoginState> {
   LoginViewmodel(this._loginUsecase) : super(LoginState());
  
   Future<void> _login(LoginRequestModel request, bool rememberMe) async {
+    emit(state.copyWith(userStete: BaseState(isLoading: true)));
     final BaseResponse<UserEntity> result = await _loginUsecase.call(
       request,
       rememberMe,
@@ -31,9 +32,6 @@ class LoginViewmodel extends Cubit<LoginState> {
     }
   }
 
-  Future<void> _getDate(LoginRequestModel request, bool rememberMe) async {
-    await Future.wait([_login(request, rememberMe)]);
-  }
 
   void loginOnEvent(LoginEvents event) {
     switch (event) {
@@ -45,8 +43,6 @@ class LoginViewmodel extends Cubit<LoginState> {
           ),
           event.rememberMe,
         );
-      case LoginAllData():
-        _getDate(event.loginRequestModel, event.rememberMe);
     }
   }
 }

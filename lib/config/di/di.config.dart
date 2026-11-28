@@ -15,6 +15,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
+import '../../core/auth/token_manager.dart' as _i220;
 import '../../features/auth/api/api_client/auth_api_client.dart' as _i824;
 import '../../features/auth/api/datasources/auth_local_datasource_impl.dart'
     as _i89;
@@ -33,7 +34,6 @@ import '../../features/auth/presentation/cubit/login/login_viewmodel.dart'
 import '../../features/auth/presentation/cubit/signup/signup_viewmodel.dart'
     as _i736;
 import '../dio/dio_module.dart' as _i977;
-import '../storage/storage_module.dart' as _i699;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -43,16 +43,18 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final dioModule = _$DioModule();
-    final storageModule = _$StorageModule();
-    gh.singleton<_i361.Dio>(() => dioModule.dio);
-    gh.lazySingleton<_i558.FlutterSecureStorage>(
-      () => storageModule.secureStorage,
+    gh.factory<_i220.TokenManager>(() => _i220.TokenManager());
+    gh.factory<_i814.AuthLocalDatasource>(
+      () => _i89.AuthLocalDatasourceImpl(gh<_i558.FlutterSecureStorage>()),
+    );
+    gh.singleton<_i361.Dio>(
+      () => dioModule.dio(
+        gh<_i220.TokenManager>(),
+        gh<_i814.AuthLocalDatasource>(),
+      ),
     );
     gh.lazySingleton<_i824.AuthApiClient>(
       () => _i824.AuthApiClient(gh<_i361.Dio>()),
-    );
-    gh.lazySingleton<_i814.AuthLocalDatasource>(
-      () => _i89.AuthLocalDatasourceImpl(),
     );
     gh.factory<_i1022.AuthRemoteDatasource>(
       () => _i284.AuthRemoteDatasourceImpl(gh<_i824.AuthApiClient>()),
@@ -60,6 +62,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i723.AuthRepo>(
       () => _i662.AuthRepoImpl(
         gh<_i1022.AuthRemoteDatasource>(),
+        gh<_i220.TokenManager>(),
         gh<_i814.AuthLocalDatasource>(),
       ),
     );
@@ -80,5 +83,3 @@ extension GetItInjectableX on _i174.GetIt {
 }
 
 class _$DioModule extends _i977.DioModule {}
-
-class _$StorageModule extends _i699.StorageModule {}

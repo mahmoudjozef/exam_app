@@ -2,10 +2,10 @@ import 'package:exam_app/features/auth/data/datasources/local/auth_local_datasou
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
 
-@LazySingleton(as: AuthLocalDatasource)
+@Injectable(as: AuthLocalDatasource)
 class AuthLocalDatasourceImpl implements AuthLocalDatasource {
-  final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
-
+  final FlutterSecureStorage _secureStorage;
+  AuthLocalDatasourceImpl(this._secureStorage);
   static const _tokenKey = 'auth_token';
 
   @override
@@ -15,7 +15,7 @@ class AuthLocalDatasourceImpl implements AuthLocalDatasource {
 
   @override
   Future<String?> getToken() async {
-    return  await _secureStorage.read(key: _tokenKey);
+    return await _secureStorage.read(key: _tokenKey);
   }
 
   @override

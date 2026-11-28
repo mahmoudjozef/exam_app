@@ -1,5 +1,6 @@
 import 'package:exam_app/config/di/di.dart'; // عدّل المسار حسب ملف getIt عندك
 import 'package:exam_app/core/constants/app_assets.dart';
+import 'package:exam_app/core/routing/app_router.dart';
 import 'package:exam_app/features/auth/data/datasources/local/auth_local_datasource.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -26,9 +27,9 @@ class _SplashScreenState extends State<SplashView> {
     if (!mounted) return;
 
     if (token != null && token.isNotEmpty) {
-      context.go('/Screentest'); 
+      context.go(AppRouter.testScreenRoute); 
     } else {
-      context.go('/LoginView'); 
+      context.go(AppRouter.loginRoute); 
     }
   }
 

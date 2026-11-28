@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:exam_app/config/base_responce/base_responce.dart';
+import 'package:exam_app/core/auth/token_manager.dart';
 import 'package:exam_app/features/auth/data/datasources/local/auth_local_datasource.dart';
 import 'package:exam_app/features/auth/data/datasources/remote/auth_remote_datasource.dart';
 import 'package:exam_app/features/auth/data/models/dto/login_request_model.dart';
@@ -14,7 +15,12 @@ import 'package:injectable/injectable.dart';
 class AuthRepoImpl implements AuthRepo {
   AuthRemoteDatasource authRemoteDatasource;
   AuthLocalDatasource authLocalDatasource;
-  AuthRepoImpl(this.authRemoteDatasource, this.authLocalDatasource);
+  final TokenManager tokenManager;
+  AuthRepoImpl(
+    this.authRemoteDatasource,
+    this.tokenManager,
+    this.authLocalDatasource,
+  );
   @override
   Future<BaseResponse<UserEntity>> signup(SignupRequest request) async {
     final BaseResponse<AuthResponse> result = await authRemoteDatasource.signup(
@@ -43,7 +49,8 @@ class AuthRepoImpl implements AuthRepo {
     switch (result) {
       case SuccessBaseResponse<AuthResponse>():
         final token = result.data.token;
-        if (token != null && token.isNotEmpty) {
+        if (token.isNotEmpty) {
+          tokenManager.saveCurrentToken(token);
           if (rememberMe) {
             await authLocalDatasource.saveToken(token);
             log('get>>>>>>>>token ${token}');
@@ -52,7 +59,7 @@ class AuthRepoImpl implements AuthRepo {
           }
         }
         UserEntity userEntity = result.data.user.toDomain();
-      
+
         return SuccessBaseResponse(data: userEntity);
       case ErrorBaseResponse<AuthResponse>():
         return ErrorBaseResponse.fromErrorMessage(result.errorMessage);

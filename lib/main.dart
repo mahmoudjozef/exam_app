@@ -1,4 +1,5 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/core/routing/app_router.dart';
 import 'package:exam_app/core/theme/app_theme.dart';
 import 'package:exam_app/features/auth/presentation/screens/ScreenTest.dart';
 import 'package:exam_app/features/auth/presentation/screens/login_view.dart';
@@ -10,8 +11,7 @@ import 'package:go_router/go_router.dart';
 
 void main() {
   configureDependencies();
-
-  runApp( MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -21,20 +21,17 @@ class MyApp extends StatelessWidget {
     initialLocation: '/SplashView',
     routes: [
       GoRoute(
-        path: '/LoginView',
-        builder: (context, state) =>  LoginView(),
+        path: AppRouter.loginRoute,
+        builder: (context, state) => LoginView(),
+      ),
+      GoRoute(path: '/SplashView', builder: (context, state) => SplashView()),
+      GoRoute(
+        path: AppRouter.testScreenRoute,
+        builder: (context, state) => Screentest(),
       ),
       GoRoute(
-        path: '/SplashView',
-        builder: (context, state) =>  SplashView(),
-      ),
-       GoRoute(
-        path: '/Screentest',
-        builder: (context, state) =>  Screentest(),
-      ),
-      GoRoute(
-        path: '/SignupView',
-        builder: (context, state) =>  SignupView(),
+        path: AppRouter.signInRoute,
+        builder: (context, state) => SignupView(),
       ),
     ],
   );
