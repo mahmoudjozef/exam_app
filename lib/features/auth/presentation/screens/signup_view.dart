@@ -1,7 +1,9 @@
 import 'dart:developer';
+
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/core/constants/app_validation.dart';
 import 'package:exam_app/core/constants/app_constants.dart';
+import 'package:exam_app/core/routing/app_router.dart';
 import 'package:exam_app/core/theme/app_text_styles.dart';
 import 'package:exam_app/features/auth/presentation/cubit/signup/signup_events.dart';
 import 'package:exam_app/features/auth/presentation/cubit/signup/signup_state.dart';
@@ -10,6 +12,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class SignupView extends StatefulWidget {
   const SignupView({super.key});
@@ -64,6 +67,7 @@ class _SignupViewState extends State<SignupView> {
                     '>>>>>>>>>>Signup success: ${s.data}',
                     name: 'SignupView',
                   );
+                  context.go(AppRouter.loginRoute);
                 }
               },
               child: SingleChildScrollView(
@@ -211,7 +215,10 @@ class _SignupViewState extends State<SignupView> {
                           TextSpan(
                             text: AppConstants.login,
                             style: AppTextStyles.medium16PrimaryUnderline,
-                            recognizer: TapGestureRecognizer()..onTap = () {},
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                context.go(AppRouter.loginRoute);
+                              },
                           ),
                         ],
                       ),
