@@ -2,10 +2,10 @@ import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/features/auth/presentation/views/reset_password_view.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/auth/presentation/screens/ScreenTest.dart';
-import '../../features/auth/presentation/screens/login_view.dart';
-import '../../features/auth/presentation/screens/signup_view.dart';
-import '../../features/auth/presentation/screens/splash_view.dart';
+import '../../features/auth/presentation/views/ScreenTest.dart';
+import '../../features/auth/presentation/views/login_view.dart';
+import '../../features/auth/presentation/views/signup_view.dart';
+import '../../features/auth/presentation/views/splash_view.dart';
 import '../../features/auth/presentation/views/otp_verification_view.dart';
 import '../../features/auth/presentation/views/forget_password_view.dart';
 
