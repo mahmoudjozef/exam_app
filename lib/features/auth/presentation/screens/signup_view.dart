@@ -67,7 +67,7 @@ class _SignupViewState extends State<SignupView> {
                     '>>>>>>>>>>Signup success: ${s.data}',
                     name: 'SignupView',
                   );
-                  context.go(AppRouter.loginRoute);
+                  context.go(AppConstants.loginRoute);
                 }
               },
               child: SingleChildScrollView(
@@ -217,7 +217,7 @@ class _SignupViewState extends State<SignupView> {
                             style: AppTextStyles.medium16PrimaryUnderline,
                             recognizer: TapGestureRecognizer()
                               ..onTap = () {
-                                context.go(AppRouter.loginRoute);
+                                context.go(AppConstants.loginRoute);
                               },
                           ),
                         ],

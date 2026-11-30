@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
@@ -46,7 +47,10 @@ class AppTheme {
             topLeft: Radius.circular(4),
             topRight: Radius.circular(4),
           ),
-          borderSide: BorderSide(color: AppColors.primaryColor, width: 4),
+          borderSide: BorderSide(
+            color: AppColors.primaryColor,
+            width: 3,
+          ),
         ),
 
         errorBorder: const OutlineInputBorder(
@@ -54,7 +58,10 @@ class AppTheme {
             topLeft: Radius.circular(4),
             topRight: Radius.circular(4),
           ),
-          borderSide: BorderSide(color: AppColors.errorColor, width: 1),
+          borderSide: BorderSide(
+            color: AppColors.errorColor,
+            width: 1,
+          ),
         ),
 
         focusedErrorBorder: const OutlineInputBorder(
@@ -62,16 +69,21 @@ class AppTheme {
             topLeft: Radius.circular(4),
             topRight: Radius.circular(4),
           ),
-          borderSide: BorderSide(color: AppColors.errorColor, width: 4),
+          borderSide: BorderSide(
+            color: AppColors.errorColor,
+            width: 2,
+          ),
         ),
-
       ),
 
       // Elevated Button Theme
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           minimumSize: const Size(0, 48),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 24,
+            vertical: 10,
+          ),
           textStyle: AppTextStyles.labelLarge,
           backgroundColor: AppColors.primaryColor,
           foregroundColor: AppColors.offWhite,

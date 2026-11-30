@@ -1,6 +1,10 @@
 class AppEndpoints {
   AppEndpoints._();
-  static const String baseUrl = 'https://exam.elevateegy.com/api/v1/';
+  static const baseUrl = "https://exam.elevateegy.com/api/v1/";
   static const String signUp = 'auth/signup';
   static const String signIn = 'auth/signIn';
+
+  static const String forgetPassword = "auth/forgotPassword";
+  static const String verifyResetCode = "auth/verifyResetCode";
+  static const String resetPassword = "auth/resetPassword";
 }

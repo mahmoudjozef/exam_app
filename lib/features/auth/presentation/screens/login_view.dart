@@ -1,7 +1,6 @@
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/core/constants/app_validation.dart';
-import 'package:exam_app/core/routing/app_router.dart';
 import 'package:exam_app/core/theme/app_text_styles.dart';
 import 'package:exam_app/features/auth/presentation/cubit/login/login_events.dart';
 import 'package:exam_app/features/auth/presentation/cubit/login/login_state.dart';
@@ -48,7 +47,7 @@ class _LoginViewState extends State<LoginView> {
                     .showSnackBar(SnackBar(content: Text(s.errorMessage!)));
               }
               if (s.data != null) {
-                context.go(AppRouter.testScreenRoute);
+                context.go(AppConstants.testScreenRoute);
               }
             },
             child: Padding(
@@ -130,7 +129,7 @@ class _LoginViewState extends State<LoginView> {
                             style: AppTextStyles.medium16PrimaryUnderline,
                             recognizer: TapGestureRecognizer()
                               ..onTap = () {
-                                context.go(AppRouter.signInRoute);
+                                context.go(AppConstants.signUpRoute);
                               },
                           ),
                         ],

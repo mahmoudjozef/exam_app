@@ -1,4 +1,3 @@
-// safe_api_call.dart
 import 'package:exam_app/config/base_responce/base_responce.dart';
 
 Future<BaseResponse<T>> safeApiCall<T>(Future<T> Function() apiCall) async {
@@ -8,6 +7,3 @@ Future<BaseResponse<T>> safeApiCall<T>(Future<T> Function() apiCall) async {
     return ErrorBaseResponse<T>(error: e);
   }
 }
-
-
-
