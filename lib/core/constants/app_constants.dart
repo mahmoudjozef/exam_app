@@ -1,6 +1,38 @@
 class AppConstants {
   AppConstants._();
 
+  // Screen
+  static const String signUpTitle = 'Sign up';
+  static const String signUpButton = 'Signup';
+  static const String alreadyHaveAccount = 'Already have an account? ';
+  static const String dontHaveAnAccount = 'Dont have an account?';
+  static const String rememberMe = 'RememberMe';
+  static const String forgetPassword = 'Forget password';
+
+  static const String login = 'Login';
+
+  // Labels (اللي فوق الحقل)
+  static const String usernameLabel = 'User name';
+  static const String firstNameLabel = 'First name';
+  static const String lastNameLabel = 'Last name';
+  static const String emailLabel = 'Email';
+  static const String passwordLabel = 'Password';
+  static const String confirmPasswordLabel = 'Confirm password';
+  static const String phoneLabel = 'Phone number';
+
+  // Hints (اللي جوه الحقل)
+  static const String usernameHint = 'Enter your user name';
+  static const String firstNameHint = 'Enter first name';
+  static const String lastNameHint = 'Enter last name';
+  static const String emailHint = 'Enter your email';
+  static const String passwordHint = 'Enter password';
+  static const String confirmPasswordHint = 'Confirm password';
+  static const String phoneHint = 'Enter phone number';
+
+  // Messages
+  static const String signupSuccess = 'Account created successfully';
+
+
   // Common
   static const String passwordAppBarTitle = 'Password';
   static const String continueButton = 'Continue';
@@ -10,8 +42,6 @@ class AppConstants {
   static const String forgetPasswordTitle = 'Forget password';
   static const String forgetPasswordSubtitle =
       'Please enter your email associated to your account';
-  static const String emailLabel = 'Email';
-  static const String emailHint = 'Enter you email';
 
   // Email verification
   static const String emailVerificationTitle = 'Email verification';
@@ -25,7 +55,6 @@ class AppConstants {
   static const String resetPasswordSubtitle =
       'Password must not be empty and must contain 6 characters with upper case letter and one number at least';
   static const String newPasswordLabel = 'New password';
-  static const String passwordHint = 'Enter you password';
   static const String resendCodeSuccess = 'Code has been sent to your email';
   static const String resetPasswordSuccess = 'Password has been reset successfully';
   static const String passwordRequired = 'Password is required';
@@ -39,10 +68,12 @@ class AppConstants {
   static const String emailRequired = 'Email is required';
   static const String emailInvalid = 'Please enter a valid email address';
 
-
   // Routing
-
   static const String forgetPasswordPath = "/forget_password";
   static const String emailVerificationPath = "/email-verification";
   static const String resetPasswordPath = "/reset-password";
+  static const String loginRoute = '/LoginView';
+  static const String signUpRoute = '/SignupView';
+  static const String splashRoute = '/SplashView';
+  static const String testScreenRoute = '/Screentest';
 }
