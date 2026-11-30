@@ -15,10 +15,10 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
 import '../../features/auth/api/api_client/auth_api_client.dart' as _i824;
-import '../../features/auth/api/datasources/dummy_auth_remote_data_source_impl.dart'
-    as _i1036;
-import '../../features/auth/data/datasources/remote/auth_remote_datasource.dart'
-    as _i1022;
+import '../../features/auth/api/datasources/dummy_forget_password_remote_datasource_impl.dart'
+    as _i146;
+import '../../features/auth/data/datasources/remote/forget_password_remote_datasource.dart'
+    as _i205;
 import '../../features/auth/data/repositories/auth_repo_impl.dart' as _i662;
 import '../../features/auth/domain/repositories/auth_repo.dart' as _i723;
 import '../../features/auth/domain/usecases/forget_password_use_case.dart'
@@ -45,14 +45,14 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final dioModule = _$DioModule();
     gh.singleton<_i361.Dio>(() => dioModule.dio);
+    gh.lazySingleton<_i205.ForgetPasswordRemoteDatasource>(
+      () => _i146.DummyForgetPasswordRemoteDataSourceImpl(),
+    );
     gh.lazySingleton<_i824.AuthApiClient>(
       () => _i824.AuthApiClient(gh<_i361.Dio>()),
     );
-    gh.factory<_i1022.AuthRemoteDatasource>(
-      () => _i1036.DummyAuthRemoteDataSourceImpl(),
-    );
     gh.factory<_i723.AuthRepo>(
-      () => _i662.AuthRepoImpl(gh<_i1022.AuthRemoteDatasource>()),
+      () => _i662.AuthRepoImpl(gh<_i205.ForgetPasswordRemoteDatasource>()),
     );
     gh.factory<_i591.ForgetPasswordUseCase>(
       () => _i591.ForgetPasswordUseCase(gh<_i723.AuthRepo>()),

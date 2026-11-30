@@ -38,4 +38,11 @@ class AppConstants {
 
   static const String emailRequired = 'Email is required';
   static const String emailInvalid = 'Please enter a valid email address';
+
+
+  // Routing
+
+  static const String forgetPasswordPath = "/forget_password";
+  static const String emailVerificationPath = "/email-verification";
+  static const String resetPasswordPath = "/reset-password";
 }

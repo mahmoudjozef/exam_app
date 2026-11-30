@@ -17,10 +17,12 @@ class ForgetPasswordViewBody extends StatefulWidget {
   const ForgetPasswordViewBody({super.key});
 
   @override
-  State<ForgetPasswordViewBody> createState() => _ForgetPasswordViewBodyState();
+  State<ForgetPasswordViewBody> createState() =>
+      _ForgetPasswordViewBodyState();
 }
 
-class _ForgetPasswordViewBodyState extends State<ForgetPasswordViewBody> {
+class _ForgetPasswordViewBodyState
+    extends State<ForgetPasswordViewBody> {
   final TextEditingController _emailController = TextEditingController();
 
   final GlobalKey<FormState> _globalKey = GlobalKey<FormState>();
@@ -35,7 +37,7 @@ class _ForgetPasswordViewBodyState extends State<ForgetPasswordViewBody> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => getIt.get<ForgetPasswordCubit>(),
-      child: BlocConsumer<ForgetPasswordCubit, ForgetPasswordState>(
+      child: BlocListener<ForgetPasswordCubit, ForgetPasswordState>(
         listener: (context, state) {
           final data = state.sendEmailState.data;
 
@@ -44,71 +46,93 @@ class _ForgetPasswordViewBodyState extends State<ForgetPasswordViewBody> {
               SnackBar(
                 backgroundColor: AppColors.primaryColor,
                 content: Center(
-                  child: Text(
-                    data.message,
-                  ),
+                  child: Text(data.message),
                 ),
               ),
             );
-            context.push('/email-verification', extra: _emailController.text);
+
+            context.push(
+             AppConstants.emailVerificationPath,
+              extra: _emailController.text,
+            );
           }
         },
-        builder: (context, state) {
-          final isLoading = state.sendEmailState.isLoading;
-          final errorMessage = state.sendEmailState.errorMessage;
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Form(
+            key: _globalKey,
+            child: Column(
+              children: [
+                SizedBox(height: 32.h),
 
-          return SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: Form(
-              key: _globalKey,
-              child: Column(
-                children: [
-                  SizedBox(height: 32.h),
+                const AuthHeader(
+                  title: AppConstants.forgetPasswordTitle,
+                  subtitle: AppConstants.forgetPasswordSubtitle,
+                ),
 
-                  const AuthHeader(
-                    title: AppConstants.forgetPasswordTitle,
-                    subtitle: AppConstants.forgetPasswordSubtitle,
+                SizedBox(height: 24.h),
+
+                TextFormField(
+                  controller: _emailController,
+                  keyboardType: TextInputType.emailAddress,
+                  validator: AppValidation.emailValidation,
+                  decoration: InputDecoration(
+                    labelText: AppConstants.emailLabel,
+                    hintText: AppConstants.emailHint,
                   ),
+                ),
 
-                  SizedBox(height: 24.h),
+                SizedBox(height: 32.h),
 
-                  TextFormField(
-                    controller: _emailController,
-                    keyboardType: TextInputType.emailAddress,
-                    validator: AppValidation.emailValidation,
-                    decoration: InputDecoration(
-                      labelText: AppConstants.emailLabel,
-                      hintText: AppConstants.emailHint,
-                    ),
-                  ),
+                BlocBuilder<ForgetPasswordCubit, ForgetPasswordState>(
+                  buildWhen: (previous, current) {
+                    return previous.sendEmailState.isLoading !=
+                        current.sendEmailState.isLoading ||
+                        previous.sendEmailState.errorMessage !=
+                            current.sendEmailState.errorMessage;
+                  },
+                  builder: (context, state) {
+                    final isLoading = state.sendEmailState.isLoading;
+                    final errorMessage =
+                        state.sendEmailState.errorMessage;
 
-                  if (errorMessage != null)
-                    Text(
-                      errorMessage,
-                      style: const TextStyle(color: Colors.red),
-                    ),
+                    return Column(
+                      children: [
+                        if (errorMessage != null)
+                          Text(
+                            errorMessage,
+                            style: const TextStyle(color: Colors.red),
+                          ),
 
-                  SizedBox(height: 32.h),
+                        if (errorMessage != null)
+                          SizedBox(height: 8.h),
 
-                  isLoading
-                      ? CircularProgressIndicator(color: AppColors.primaryColor)
-                      : CustomButton(
+                        isLoading
+                            ? CircularProgressIndicator(
+                          color: AppColors.primaryColor,
+                        )
+                            : CustomButton(
                           text: AppConstants.continueButton,
                           onPressed: () {
-                            if (isLoading) return;
-
                             if (_globalKey.currentState!.validate()) {
-                              context.read<ForgetPasswordCubit>().addEvent(
-                                SendEmailEvent(_emailController.text.trim()),
+                              context
+                                  .read<ForgetPasswordCubit>()
+                                  .addEvent(
+                                SendEmailEvent(
+                                  _emailController.text.trim(),
+                                ),
                               );
                             }
                           },
                         ),
-                ],
-              ),
+                      ],
+                    );
+                  },
+                ),
+              ],
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }

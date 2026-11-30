@@ -1,7 +1,6 @@
-import 'dart:developer';
-
 import 'package:exam_app/config/base_responce/base_responce.dart';
-import 'package:exam_app/features/auth/data/datasources/remote/auth_remote_datasource.dart';
+import 'package:exam_app/features/auth/api/datasources/dummy_forget_password_remote_datasource_impl.dart';
+import 'package:exam_app/features/auth/data/datasources/remote/forget_password_remote_datasource.dart';
 import 'package:exam_app/features/auth/data/models/forget_password_response_model.dart';
 import 'package:exam_app/features/auth/data/models/reset_password_response_model.dart';
 import 'package:exam_app/features/auth/data/models/verify_reset_code_response_model.dart';
@@ -13,15 +12,15 @@ import 'package:injectable/injectable.dart';
 
 @Injectable(as: AuthRepo)
 class AuthRepoImpl implements AuthRepo {
-  final AuthRemoteDatasource authRemoteDatasource;
+  final ForgetPasswordRemoteDatasource dummyForgetPasswordRemoteDataSource;
 
-  AuthRepoImpl(this.authRemoteDatasource);
+  AuthRepoImpl(this.dummyForgetPasswordRemoteDataSource);
 
   @override
   Future<BaseResponse<ForgetPasswordEntity>> forgetPassword({
     required String email,
   }) async {
-    var response = await authRemoteDatasource.forgetPasswordDataSource(
+    var response = await dummyForgetPasswordRemoteDataSource.forgetPasswordDataSource(
       email,
     );
 
@@ -40,7 +39,7 @@ class AuthRepoImpl implements AuthRepo {
   Future<BaseResponse<VerifyResetCodeEntity>> verifyResetCode({
     required String code,
   }) async {
-    var response = await authRemoteDatasource.verifyResetCodeModel(code);
+    var response = await dummyForgetPasswordRemoteDataSource.verifyResetCodeModel(code);
 
     switch (response) {
       case SuccessBaseResponse<VerifyResetCodeResponseModel>():
@@ -61,7 +60,7 @@ class AuthRepoImpl implements AuthRepo {
     String newPassword,
       String email
   ) async {
-    var result = await authRemoteDatasource.resetPassword(newPassword , email);
+    var result = await dummyForgetPasswordRemoteDataSource.resetPassword(newPassword , email);
 
     switch (result) {
       case SuccessBaseResponse<ResetPasswordResponseModel>():
