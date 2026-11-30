@@ -3,7 +3,7 @@ import 'package:exam_app/config/base_responce/base_responce.dart';
 import 'package:exam_app/config/base_state/base_state.dart';
 import 'package:exam_app/features/auth/data/models/responses/signup_request_model.dart';
 import 'package:exam_app/features/auth/domain/entities/user_entity.dart';
-import 'package:exam_app/features/auth/domain/usecase/signup_usecase.dart';
+import 'package:exam_app/features/auth/domain/usecases/signup_usecase.dart';
 import 'package:exam_app/features/auth/presentation/cubit/signup/signup_events.dart';
 import 'package:exam_app/features/auth/presentation/cubit/signup/signup_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

@@ -32,8 +32,8 @@ import '../../features/auth/data/datasources/remote/forget_password_remote_datas
     as _i205;
 import '../../features/auth/data/repositories/auth_repo_impl.dart' as _i662;
 import '../../features/auth/domain/repositories/auth_repo.dart' as _i723;
-import '../../features/auth/domain/usecase/login_usecase.dart' as _i911;
-import '../../features/auth/domain/usecase/signup_usecase.dart' as _i472;
+import '../../features/auth/domain/usecases/login_usecase.dart' as _i911;
+import '../../features/auth/domain/usecases/signup_usecase.dart' as _i472;
 import '../../features/auth/domain/usecases/forget_password_use_case.dart'
     as _i591;
 import '../../features/auth/domain/usecases/resend_code_use_case.dart' as _i470;
