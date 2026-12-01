@@ -1,0 +1,44 @@
+// data/models/dto/question_model.dart
+import 'package:exam_app/features/exams/domain/entities/question_entity.dart';
+import 'package:json_annotation/json_annotation.dart';
+
+import 'answer_model.dart';
+
+part 'question_model.g.dart';
+
+@JsonSerializable()
+class QuestionModel {
+  @JsonKey(name: '_id')
+  final String? id;
+  final String? question;
+  final List<AnswerModel>? answers;
+  final String? type;
+  final String? correct;
+  final String? subject;
+  final String? exam;
+  final String? createdAt;
+
+  QuestionModel({
+    this.id,
+    this.question,
+    this.answers,
+    this.type,
+    this.correct,
+    this.subject,
+    this.exam,
+    this.createdAt,
+  });
+
+  factory QuestionModel.fromJson(Map<String, dynamic> json) =>
+      _$QuestionModelFromJson(json);
+  Map<String, dynamic> toJson() => _$QuestionModelToJson(this);
+
+  QuestionEntity toDomain() => QuestionEntity(
+    id: id ?? '',
+    question: question ?? '',
+    type: type == 'multiple_choice'
+        ? QuestionType.multipleChoice
+        : QuestionType.singleChoice,
+    answers: (answers ?? []).map((a) => a.toDomain()).toList(),
+  );
+}

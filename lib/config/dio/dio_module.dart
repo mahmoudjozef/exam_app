@@ -18,6 +18,14 @@ abstract class DioModule {
 
     dio.interceptors.add(
       InterceptorsWrapper(
+
+        onError: (error, handler) {
+          if (error.response?.statusCode == 401) {
+            tokenMang.clearCurrentToken();
+          }
+          return handler.next(error);
+        },
+
         onRequest: (options, handler) async {
           String? token;
 
@@ -31,7 +39,7 @@ abstract class DioModule {
           }
 
           if (token != null && token.isNotEmpty) {
-            options.headers['Authorization'] = 'Bearer $token';
+            options.headers['Authorization'] = token;
           }
 
           handler.next(options);
