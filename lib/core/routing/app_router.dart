@@ -8,6 +8,7 @@ import '../../features/auth/presentation/views/signup_view.dart';
 import '../../features/auth/presentation/views/splash_view.dart';
 import '../../features/auth/presentation/views/otp_verification_view.dart';
 import '../../features/auth/presentation/views/forget_password_view.dart';
+import '../../features/home/presentation/views/home_layout_view.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -38,12 +39,13 @@ class AppRouter {
       ),
       GoRoute(path: AppConstants.splashRoute, builder: (context, state) => SplashView()),
       GoRoute(
-        path: AppConstants.testScreenRoute,
-        builder: (context, state) => Screentest(),
-      ),
-      GoRoute(
         path: AppConstants.signUpRoute,
         builder: (context, state) => SignupView(),
+      ),
+
+      GoRoute(
+        path: AppConstants.home,
+        builder: (context, state) => const HomeLayoutView(),
       ),
     ],
   );
