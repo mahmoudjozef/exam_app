@@ -2,11 +2,11 @@ import 'package:equatable/equatable.dart';
 import 'package:exam_app/config/base_state/base_state.dart';
 import 'package:exam_app/features/exams/domain/entities/exam_entity.dart';
 
-class GetAllExamsState extends Equatable {
+class GetAllSubjectsState extends Equatable {
   final BaseState<List<SubjectsEntity>> getAllExamsState;
   final String query;
 
-  GetAllExamsState({
+  GetAllSubjectsState({
     BaseState<List<SubjectsEntity>>? getAllExamsState,
     this.query = '',
   }) : getAllExamsState = getAllExamsState ?? BaseState<List<SubjectsEntity>>();
@@ -21,11 +21,11 @@ class GetAllExamsState extends Equatable {
         .toList();
   }
 
-  GetAllExamsState copyWith({
+  GetAllSubjectsState copyWith({
     BaseState<List<SubjectsEntity>>? getAllExamsState,
     String? query,
   }) {
-    return GetAllExamsState(
+    return GetAllSubjectsState(
       getAllExamsState: getAllExamsState ?? this.getAllExamsState,
       query: query ?? this.query,
     );

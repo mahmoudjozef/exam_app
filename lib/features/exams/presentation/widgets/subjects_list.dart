@@ -1,12 +1,12 @@
+import 'package:exam_app/features/exams/presentation/cubit/get_all_subjects/get_all_subjects_cubit.dart';
+import 'package:exam_app/features/exams/presentation/cubit/get_all_subjects/get_all_subjects_events.dart';
+import 'package:exam_app/features/exams/presentation/cubit/get_all_subjects/get_all_subjects_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../core/constants/app_constants.dart';
 import '../../../../../core/theme/app_text_styles.dart';
-import '../cubit/get_all_exams/get_all_exams_cubit.dart';
-import '../cubit/get_all_exams/get_all_exams_events.dart';
-import '../cubit/get_all_exams/get_all_exams_state.dart';
 import 'subject_card.dart';
 
 class SubjectsList extends StatelessWidget {
@@ -14,9 +14,10 @@ class SubjectsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<GetAllExamsCubit, GetAllExamsState>(
+    return BlocBuilder<GetAllSubjectsCubit, GetAllSubjectsState>(
       buildWhen: (previous, current) =>
-      previous.getAllExamsState != current.getAllExamsState,
+          previous.getAllExamsState != current.getAllExamsState ||
+          previous.query != current.query,
       builder: (context, state) {
         final result = state.getAllExamsState;
 
@@ -30,19 +31,20 @@ class SubjectsList extends StatelessWidget {
         if (result.errorMessage != null) {
           return _ErrorView(
             message: result.errorMessage!,
-            onRetry: () => context.read<GetAllExamsCubit>().anEvent(
-              GetAllExamsEvent(),
-            ),
+            onRetry: () =>
+                context.read<GetAllSubjectsCubit>().addEvent(GetAllSubjectsEvent()),
           );
         }
 
-        final exams = result.data ?? [];
-        if (exams.isEmpty) {
+        final subjects = state.filteredExams;
+        if (subjects.isEmpty) {
           return Padding(
             padding: EdgeInsets.only(top: 48.h),
             child: Center(
               child: Text(
-                AppConstants.noExamsFound,
+                state.query.isEmpty
+                    ? AppConstants.noExamsFound
+                    : AppConstants.noSearchResults,
                 style: AppTextStyles.regular16Grey,
               ),
             ),
@@ -52,9 +54,12 @@ class SubjectsList extends StatelessWidget {
         return ListView.separated(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          itemCount: exams.length,
+          itemCount: subjects.length,
           separatorBuilder: (_, _) => SizedBox(height: 16.h),
-          itemBuilder: (_, index) => SubjectCard(title: exams[index].title),
+          itemBuilder: (_, index) => SubjectCard(
+            title: subjects[index].title,
+            imagePath: subjects[index].image,
+          ),
         );
       },
     );
@@ -80,7 +85,10 @@ class _ErrorView extends StatelessWidget {
               style: AppTextStyles.regular16Grey,
             ),
             SizedBox(height: 16.h),
-            TextButton(onPressed: onRetry, child: const Text(AppConstants.retry)),
+            TextButton(
+              onPressed: onRetry,
+              child: const Text(AppConstants.retry),
+            ),
           ],
         ),
       ),

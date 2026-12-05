@@ -88,6 +88,7 @@ class AppConstants {
   static const String science = 'Science';
   static const String noExamsFound = 'No subjects available';
   static const String retry = 'Retry';
+  static const String noSearchResults = 'No subjects match your search';
 
 // Bottom navigation
   static const String exploreTab = 'Explore';

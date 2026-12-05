@@ -1,9 +1,10 @@
 import 'package:exam_app/config/base_responce/base_responce.dart';
 import 'package:exam_app/features/exams/data/datasources/remote/exam_remote_datasource.dart';
-import 'package:exam_app/features/exams/data/models/responses/exams_response_model.dart';
 import 'package:exam_app/features/exams/domain/entities/exam_entity.dart';
 import 'package:exam_app/features/exams/domain/repositories/exam_repo.dart';
 import 'package:injectable/injectable.dart';
+
+import '../models/responses/subjects_model.dart';
 
 
 
@@ -13,18 +14,14 @@ class ExamRepoImpl implements ExamRepo {
 
   new(this.examRemoteDatasource);
   @override
-  Future<BaseResponse<List<ExamEntity>>> getAllExams() async {
-    final result = await examRemoteDatasource.getAllExams();
+  Future<BaseResponse<List<SubjectsEntity>>> getAllSubjects() async {
+    final result = await examRemoteDatasource.getAllSubjects();
 
     switch (result) {
-      case SuccessBaseResponse<ExamResponseModel>():
-        List<ExamEntity> exams =
-            result.data.exams
-                ?.map((exam) => ExamEntity(exam.title ?? ""))
-                .toList() ??
-            [];
-        return SuccessBaseResponse<List<ExamEntity>>(data: exams);
-      case ErrorBaseResponse<ExamResponseModel>():
+      case SuccessBaseResponse<GetAllSubjectsModel>():
+        List<SubjectsEntity> subjects = result.data.subjects?.map((subjectModel) => subjectModel.toEntity()).toList() ?? [];
+        return SuccessBaseResponse(data: subjects);
+      case ErrorBaseResponse<GetAllSubjectsModel>():
         return ErrorBaseResponse.fromErrorMessage(result.errorMessage);
     }
   }

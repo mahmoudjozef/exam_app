@@ -7,10 +7,12 @@ class SubjectCard extends StatelessWidget {
   const SubjectCard({
     super.key,
     required this.title,
+    required this.imagePath,
     this.onTap,
   });
 
   final String title;
+  final String imagePath;
   final VoidCallback? onTap;
 
   @override
@@ -28,6 +30,7 @@ class SubjectCard extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 28.w),
           child: Row(
             children: [
+              Image.network(imagePath, width: 48.w, height: 48.h),
               SizedBox(width: 16.w),
               Text(title, style: AppTextStyles.regular16Black),
             ],

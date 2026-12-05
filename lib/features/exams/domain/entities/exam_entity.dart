@@ -1,5 +1,6 @@
-class ExamEntity {
+class SubjectsEntity {
   final String title;
+  final String image;
 
-  ExamEntity(this.title);
+  SubjectsEntity(this.title, this.image);
 }

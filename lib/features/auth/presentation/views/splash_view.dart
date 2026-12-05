@@ -28,7 +28,7 @@ class _SplashScreenState extends State<SplashView> {
     if (!mounted) return;
 
     if (token != null && token.isNotEmpty) {
-      context.go(AppConstants.testScreenRoute);
+      context.go(AppConstants.home);
     } else {
       context.go(AppConstants.loginRoute);
     }

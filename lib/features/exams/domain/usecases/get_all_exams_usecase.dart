@@ -10,7 +10,7 @@ class GetAllExamsUseCase{
 
   new(this.examRepo);
 
-  Future<BaseResponse<List<ExamEntity>>>call(){
-    return examRepo.getAllExams();
+  Future<BaseResponse<List<SubjectsEntity>>>call(){
+    return examRepo.getAllSubjects();
   }
 }

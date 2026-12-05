@@ -1,10 +1,10 @@
 sealed class ExamsEvents{}
 
 
-class GetAllExamsEvent extends ExamsEvents{}
+class GetAllSubjectsEvent extends ExamsEvents{}
 
-class SearchExamsEvent extends ExamsEvents{
+class SearchSubjectsEvent extends ExamsEvents{
   final String query;
 
-   SearchExamsEvent(this.query);
+   SearchSubjectsEvent(this.query);
 }

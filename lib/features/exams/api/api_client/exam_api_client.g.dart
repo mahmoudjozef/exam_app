@@ -23,25 +23,25 @@ class _ExamApiClient implements ExamApiClient {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<ExamResponseModel> getAllExams() async {
+  Future<GetAllSubjectsModel> getAllSubjects() async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ExamResponseModel>(
+    final _options = _setStreamType<GetAllSubjectsModel>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'exams',
+            'subjects',
             queryParameters: queryParameters,
             data: _data,
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ExamResponseModel _value;
+    late GetAllSubjectsModel _value;
     try {
-      _value = ExamResponseModel.fromJson(_result.data!);
+      _value = GetAllSubjectsModel.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;

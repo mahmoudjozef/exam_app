@@ -1,6 +1,6 @@
 import 'package:exam_app/features/exams/domain/entities/exam_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
-part 'get_all_subjects_model.g.dart';
+part 'subjects_model.g.dart';
 @JsonSerializable()
 class GetAllSubjectsModel {
   @JsonKey(name: "message")

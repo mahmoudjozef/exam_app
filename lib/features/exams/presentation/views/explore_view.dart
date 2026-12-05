@@ -1,6 +1,6 @@
 import 'package:exam_app/config/di/di.dart';
-import 'package:exam_app/features/exams/presentation/cubit/get_all_exams/get_all_exams_cubit.dart';
-import 'package:exam_app/features/exams/presentation/cubit/get_all_exams/get_all_exams_events.dart';
+import 'package:exam_app/features/exams/presentation/cubit/get_all_subjects/get_all_subjects_cubit.dart';
+import 'package:exam_app/features/exams/presentation/cubit/get_all_subjects/get_all_subjects_events.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -14,7 +14,7 @@ class ExploreView extends StatelessWidget {
     return SafeArea(
       child: BlocProvider(
         create: (context) =>
-            getIt.get<GetAllExamsCubit>()..anEvent(GetAllExamsEvent()),
+            getIt.get<GetAllSubjectsCubit>()..addEvent(GetAllSubjectsEvent()),
         child: ExploreViewBody(),
       ),
     );
