@@ -58,7 +58,7 @@ import '../../features/exams/data/datasources/remote/exam_remote_datasource.dart
     as _i121;
 import '../../features/exams/data/repositories/exam_repo_impl.dart' as _i52;
 import '../../features/exams/domain/repositories/exam_repo.dart' as _i1026;
-import '../../features/exams/domain/usecases/get_all_exams_usecase.dart'
+import '../../features/exams/domain/usecases/get_all_subjects_usecase.dart'
     as _i588;
 import '../../features/exams/presentation/cubit/get_all_subjects/get_all_subjects_cubit.dart'
     as _i267;
@@ -104,11 +104,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1022.AuthRemoteDatasource>(
       () => _i284.AuthRemoteDatasourceImpl(gh<_i824.AuthApiClient>()),
     );
-    gh.factory<_i588.GetAllExamsUseCase>(
-      () => _i588.GetAllExamsUseCase(gh<_i1026.ExamRepo>()),
+    gh.factory<_i588.GetAllSubjectsUseCase>(
+      () => _i588.GetAllSubjectsUseCase(gh<_i1026.ExamRepo>()),
     );
     gh.factory<_i267.GetAllSubjectsCubit>(
-      () => _i267.GetAllSubjectsCubit(gh<_i588.GetAllExamsUseCase>()),
+      () => _i267.GetAllSubjectsCubit(gh<_i588.GetAllSubjectsUseCase>()),
     );
     gh.factory<_i723.AuthRepo>(
       () => _i662.AuthRepoImpl(

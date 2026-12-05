@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:exam_app/config/base_state/base_state.dart';
-import 'package:exam_app/features/exams/domain/entities/exam_entity.dart';
+import 'package:exam_app/features/exams/domain/entities/subject_entity.dart';
 
 class GetAllSubjectsState extends Equatable {
   final BaseState<List<SubjectsEntity>> getAllExamsState;

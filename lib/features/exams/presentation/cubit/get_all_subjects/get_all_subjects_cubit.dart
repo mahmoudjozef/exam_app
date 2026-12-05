@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:exam_app/config/base_responce/base_responce.dart';
 import 'package:exam_app/config/base_state/base_state.dart';
-import 'package:exam_app/features/exams/domain/entities/exam_entity.dart';
-import 'package:exam_app/features/exams/domain/usecases/get_all_exams_usecase.dart';
+import 'package:exam_app/features/exams/domain/entities/subject_entity.dart';
+import 'package:exam_app/features/exams/domain/usecases/get_all_subjects_usecase.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 
@@ -16,7 +16,7 @@ import 'get_all_subjects_state.dart';
 class GetAllSubjectsCubit extends Cubit<GetAllSubjectsState> {
   GetAllSubjectsCubit(this._allExamsUseCase) : super(GetAllSubjectsState());
 
-  final GetAllExamsUseCase _allExamsUseCase;
+  final GetAllSubjectsUseCase _allExamsUseCase;
 
   Timer? _debounce;
 

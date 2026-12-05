@@ -1,4 +1,4 @@
-import 'package:exam_app/features/exams/domain/entities/exam_entity.dart';
+import 'package:exam_app/features/exams/domain/entities/subject_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 part 'subjects_model.g.dart';
 @JsonSerializable()
