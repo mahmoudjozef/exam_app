@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:exam_app/config/base_responce/base_responce.dart';
 import 'package:exam_app/config/base_state/base_state.dart';
 import 'package:exam_app/features/exams/domain/entities/exam_entity.dart';
@@ -15,11 +17,28 @@ class GetAllExamsCubit extends Cubit<GetAllExamsState> {
 
   final GetAllExamsUseCase _allExamsUseCase;
 
+  Timer? _debounce;
+
   void anEvent(ExamsEvents event) {
     switch (event) {
       case GetAllExamsEvent():
         _getAllExams();
+      case SearchExamsEvent(:final query):
+        _searchExams(query);
     }
+  }
+
+  void _searchExams(String query) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 300), () {
+      emit(state.copyWith(query: query.trim()));
+    });
+  }
+
+  @override
+  Future<void> close() {
+    _debounce?.cancel();
+    return super.close();
   }
 
   Future<void> _getAllExams() async {
@@ -27,12 +46,12 @@ class GetAllExamsCubit extends Cubit<GetAllExamsState> {
     final response = await _allExamsUseCase.call();
 
     switch (response) {
-      case SuccessBaseResponse<List<ExamEntity>>():
-        emit(state.copyWith(getAllExamsState: BaseState<List<ExamEntity>>(data: response.data)));
-      case ErrorBaseResponse<List<ExamEntity>>():
+      case SuccessBaseResponse<List<SubjectsEntity>>():
+        emit(state.copyWith(getAllExamsState: BaseState<List<SubjectsEntity>>(data: response.data)));
+      case ErrorBaseResponse<List<SubjectsEntity>>():
         emit(
           state.copyWith(
-            getAllExamsState: BaseState<List<ExamEntity>>(errorMessage: response.errorMessage),
+            getAllExamsState: BaseState<List<SubjectsEntity>>(errorMessage: response.errorMessage),
           ),
         );
     }
