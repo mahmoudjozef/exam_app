@@ -7,11 +7,13 @@ class QuestionEntity {
   final String question;
   final QuestionType type;
   final List<AnswerEntity> answers;
+  final int examDuration;
 
   QuestionEntity({
     required this.id,
     required this.question,
     required this.type,
     required this.answers,
+    this.examDuration=10
   });
 }

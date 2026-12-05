@@ -1,0 +1,194 @@
+import 'dart:developer';
+
+import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/core/constants/app_constants.dart';
+import 'package:exam_app/features/exams/presentation/cubit/questions/exam_events.dart';
+import 'package:exam_app/features/exams/presentation/cubit/questions/exam_state.dart';
+import 'package:exam_app/features/exams/presentation/cubit/questions/exam_viewmodel.dart';
+import 'package:exam_app/features/exams/presentation/widgets/back_and_next_button.dart';
+import 'package:exam_app/features/exams/presentation/widgets/exam_question_content.dart';
+import 'package:exam_app/features/exams/presentation/widgets/exam_question_progress.dart';
+import 'package:exam_app/features/exams/presentation/widgets/exam_timer.dart';
+import 'package:exam_app/features/exams/presentation/widgets/time_out_dialog.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class ExamView extends StatefulWidget {
+  const ExamView({super.key});
+
+  @override
+  State<ExamView> createState() => _ExamViewState();
+}
+
+class _ExamViewState extends State<ExamView> {
+  late final PageController _pageController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController();
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _onTimeFinished(BuildContext context) {
+    final viewmodel = context.read<ExamViewmodel>();
+
+    if (viewmodel.state.isSubmitted) return;
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return TimeOutDialog(
+          onViewScore: () {
+            Navigator.pop(dialogContext);
+            viewmodel.goToScore(context);
+          },
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<ExamViewmodel>(
+      create: (context) =>
+          getIt<ExamViewmodel>()
+            ..onEvent(GetQuestionsEvent('69d980117c82914570305dd5')),
+      child: Scaffold(
+        appBar: AppBar(
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(AppConstants.examTitle),
+              SizedBox(width: 12.w),
+              BlocBuilder<ExamViewmodel, ExamState>(
+                buildWhen: (previous, current) =>
+                    previous.questionState != current.questionState,
+                builder: (context, state) {
+                  final questions = state.questionState.data ?? [];
+                  final hasQuestions =
+                      (state.questionState.data ?? []).isNotEmpty;
+                  if (!hasQuestions) return const SizedBox.shrink();
+                  return ExamTimer(
+                    totalSeconds: questions.first.examDuration * 60,
+                    onFinished: () {
+                      _onTimeFinished(context);
+                    },
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            spacing: 16.h,
+            children: [
+              BlocBuilder<ExamViewmodel, ExamState>(
+                builder: (context, state) {
+                  return ExamQuestionProgress(
+                    currentIndex: state.currentQuestionIndex,
+                    totalQuestions: state.questionState.data?.length ?? 0,
+                  );
+                },
+              ),
+              // exams
+              Expanded(
+                child: BlocConsumer<ExamViewmodel, ExamState>(
+                  listener: (context, state) {
+                    if (_pageController.hasClients &&
+                        _pageController.page?.round() !=
+                            state.currentQuestionIndex) {
+                      _pageController.animateToPage(
+                        state.currentQuestionIndex,
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeInOut,
+                      );
+                    }
+                  },
+                  builder: (context, state) {
+                    if (state.questionState.isLoading) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    if (state.questionState.errorMessage != null) {
+                      return Center(
+                        child: Text(state.questionState.errorMessage!),
+                      );
+                    }
+
+                    final questions = state.questionState.data ?? [];
+                    log(
+                      'UI received: ${questions.length} questions | '
+                      'current index: ${state.currentQuestionIndex}',
+                    );
+
+                    if (questions.isEmpty) {
+                      return const Center(child: Text('No questions'));
+                    }
+
+                    return ExamQuestionContent(
+                      questions: questions,
+                      selectedAnswers: state.selectedAnswers,
+                      itemCount: questions.length,
+                      controller: _pageController,
+                      onAnswerTap: (questionIndex, answerIndex) {
+                        context.read<ExamViewmodel>().onEvent(
+                          SelectAnswerEvent(
+                            question: questions[questionIndex],
+                            answer:
+                                questions[questionIndex].answers[answerIndex],
+                          ),
+                        );
+                      },
+                      onPageChanged: (value) {
+                        context.read<ExamViewmodel>().changeQuestion(value);
+                      },
+                    );
+                  },
+                ),
+              ),
+
+              BlocConsumer<ExamViewmodel, ExamState>(
+                listener: (context, state) {},
+                builder: (context, state) {
+                  final total = state.questionState.data?.length ?? 0;
+
+                  final isLast =
+                      total > 0 && state.currentQuestionIndex == total - 1;
+                  return Padding(
+                    padding: EdgeInsets.only(bottom: 40.h),
+                    child: BackAndNextButton(
+                      isLastQuestion: isLast,
+                      onBackPressed: () {
+                        context.read<ExamViewmodel>().onEvent(
+                          BackQuestionEvent(),
+                        );
+                      },
+                      onNextPressed: () {
+                        if (isLast) {
+                          context.read<ExamViewmodel>().goToScore(context);
+                        } else {
+                          context.read<ExamViewmodel>().onEvent(
+                            NextQuestionEvent(),
+                          );
+                        }
+                      },
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

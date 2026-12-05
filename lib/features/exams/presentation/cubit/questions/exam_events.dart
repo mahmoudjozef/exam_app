@@ -16,8 +16,6 @@ class NextQuestionEvent extends ExamEvent {}
 
 class BackQuestionEvent extends ExamEvent {}
 
-class PreviousQuestionEvent extends ExamEvent {}
-
 class TimerTickEvent extends ExamEvent {}
 
 class SubmitEvent extends ExamEvent {}
