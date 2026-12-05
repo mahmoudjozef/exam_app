@@ -32,13 +32,13 @@ import '../../features/auth/data/datasources/remote/forget_password_remote_datas
     as _i205;
 import '../../features/auth/data/repositories/auth_repo_impl.dart' as _i662;
 import '../../features/auth/domain/repositories/auth_repo.dart' as _i723;
-import '../../features/auth/domain/usecases/login_usecase.dart' as _i911;
-import '../../features/auth/domain/usecases/signup_usecase.dart' as _i472;
 import '../../features/auth/domain/usecases/forget_password_use_case.dart'
     as _i591;
+import '../../features/auth/domain/usecases/login_usecase.dart' as _i188;
 import '../../features/auth/domain/usecases/resend_code_use_case.dart' as _i470;
 import '../../features/auth/domain/usecases/reset_password_use_case.dart'
     as _i825;
+import '../../features/auth/domain/usecases/signup_usecase.dart' as _i57;
 import '../../features/auth/domain/usecases/verify_reset_code_use_case.dart'
     as _i948;
 import '../../features/auth/presentation/cubit/forget_password/forget_password_cubit.dart'
@@ -51,6 +51,17 @@ import '../../features/auth/presentation/cubit/reset_password/reset_password_cub
     as _i260;
 import '../../features/auth/presentation/cubit/signup/signup_viewmodel.dart'
     as _i736;
+import '../../features/exams/api/api_client/exam_api_client.dart' as _i603;
+import '../../features/exams/api/datasources/exam_remote_datasource_impl.dart'
+    as _i362;
+import '../../features/exams/data/datasources/remote/exam_remote_datasource.dart'
+    as _i121;
+import '../../features/exams/data/repositories/exam_repo_impl.dart' as _i52;
+import '../../features/exams/domain/repositories/exam_repo.dart' as _i1026;
+import '../../features/exams/domain/usecases/get_all_subjects_usecase.dart'
+    as _i588;
+import '../../features/exams/presentation/cubit/get_all_subjects/get_all_subjects_cubit.dart'
+    as _i267;
 import '../dio/dio_module.dart' as _i977;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -62,7 +73,7 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final storageModule = _$StorageModule();
     final dioModule = _$DioModule();
-    gh.factory<_i220.TokenManager>(() => _i220.TokenManager());
+    gh.lazySingleton<_i220.TokenManager>(() => _i220.TokenManager());
     gh.lazySingleton<_i558.FlutterSecureStorage>(
       () => storageModule.secureStorage,
     );
@@ -81,8 +92,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i824.AuthApiClient>(
       () => _i824.AuthApiClient(gh<_i361.Dio>()),
     );
+    gh.lazySingleton<_i603.ExamApiClient>(
+      () => _i603.ExamApiClient(gh<_i361.Dio>()),
+    );
+    gh.factory<_i121.ExamRemoteDatasource>(
+      () => _i362.ExamRemoteDatasourceImpl(gh<_i603.ExamApiClient>()),
+    );
+    gh.factory<_i1026.ExamRepo>(
+      () => _i52.ExamRepoImpl(gh<_i121.ExamRemoteDatasource>()),
+    );
     gh.factory<_i1022.AuthRemoteDatasource>(
       () => _i284.AuthRemoteDatasourceImpl(gh<_i824.AuthApiClient>()),
+    );
+    gh.factory<_i588.GetAllSubjectsUseCase>(
+      () => _i588.GetAllSubjectsUseCase(gh<_i1026.ExamRepo>()),
+    );
+    gh.factory<_i267.GetAllSubjectsCubit>(
+      () => _i267.GetAllSubjectsCubit(gh<_i588.GetAllSubjectsUseCase>()),
     );
     gh.factory<_i723.AuthRepo>(
       () => _i662.AuthRepoImpl(
@@ -92,14 +118,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i205.ForgetPasswordRemoteDatasource>(),
       ),
     );
-    gh.factory<_i911.LoginUsecase>(
-      () => _i911.LoginUsecase(gh<_i723.AuthRepo>()),
-    );
-    gh.factory<_i472.SignupUsecase>(
-      () => _i472.SignupUsecase(gh<_i723.AuthRepo>()),
-    );
     gh.factory<_i591.ForgetPasswordUseCase>(
       () => _i591.ForgetPasswordUseCase(gh<_i723.AuthRepo>()),
+    );
+    gh.factory<_i188.LoginUsecase>(
+      () => _i188.LoginUsecase(gh<_i723.AuthRepo>()),
     );
     gh.factory<_i470.ResendCodeUseCase>(
       () => _i470.ResendCodeUseCase(gh<_i723.AuthRepo>()),
@@ -107,8 +130,14 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i825.ResetPasswordUseCase>(
       () => _i825.ResetPasswordUseCase(gh<_i723.AuthRepo>()),
     );
+    gh.factory<_i57.SignupUsecase>(
+      () => _i57.SignupUsecase(gh<_i723.AuthRepo>()),
+    );
     gh.factory<_i948.VerifyResetCodeUseCase>(
       () => _i948.VerifyResetCodeUseCase(gh<_i723.AuthRepo>()),
+    );
+    gh.factory<_i736.SignupViewmodel>(
+      () => _i736.SignupViewmodel(gh<_i57.SignupUsecase>()),
     );
     gh.factory<_i817.ForgetPasswordCubit>(
       () => _i817.ForgetPasswordCubit(gh<_i591.ForgetPasswordUseCase>()),
@@ -119,14 +148,11 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i470.ResendCodeUseCase>(),
       ),
     );
-    gh.factory<_i736.SignupViewmodel>(
-      () => _i736.SignupViewmodel(gh<_i472.SignupUsecase>()),
+    gh.factory<_i590.LoginViewmodel>(
+      () => _i590.LoginViewmodel(gh<_i188.LoginUsecase>()),
     );
     gh.factory<_i260.ResetPasswordCubit>(
       () => _i260.ResetPasswordCubit(gh<_i825.ResetPasswordUseCase>()),
-    );
-    gh.factory<_i590.LoginViewmodel>(
-      () => _i590.LoginViewmodel(gh<_i911.LoginUsecase>()),
     );
     return this;
   }

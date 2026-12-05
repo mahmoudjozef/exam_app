@@ -47,7 +47,7 @@ class _LoginViewState extends State<LoginView> {
                     .showSnackBar(SnackBar(content: Text(s.errorMessage!)));
               }
               if (s.data != null) {
-                context.go(AppConstants.testScreenRoute);
+                context.go(AppConstants.home);
               }
             },
             child: Padding(
