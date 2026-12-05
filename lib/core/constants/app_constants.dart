@@ -3,14 +3,22 @@ class AppConstants {
 
   // Screen
   static const String signUpTitle = 'Sign up';
+  static const String examTitle = 'Exam';
   static const String signUpButton = 'Signup';
   static const String alreadyHaveAccount = 'Already have an account? ';
   static const String dontHaveAnAccount = 'Dont have an account?';
   static const String rememberMe = 'RememberMe';
   static const String forgetPassword = 'Forget password';
-
   static const String login = 'Login';
-
+  static const String backButton = 'Back';
+  static const String nextButton = 'Next';
+  static const String submitButton = 'Submit';
+  static const String examScoreTitel = 'Exam score';
+  static const String yourScoure = 'Your score';
+  static const String correctTitelBody = 'Correct';
+  static const String inCorrectTitelBody = 'Incorrect';
+  static const String showresults = 'Show results';
+  static const String startAgain = 'Start again';
   // Labels (اللي فوق الحقل)
   static const String usernameLabel = 'User name';
   static const String firstNameLabel = 'First name';
@@ -31,7 +39,6 @@ class AppConstants {
 
   // Messages
   static const String signupSuccess = 'Account created successfully';
-
 
   // Common
   static const String passwordAppBarTitle = 'Password';
@@ -56,14 +63,17 @@ class AppConstants {
       'Password must not be empty and must contain 6 characters with upper case letter and one number at least';
   static const String newPasswordLabel = 'New password';
   static const String resendCodeSuccess = 'Code has been sent to your email';
-  static const String resetPasswordSuccess = 'Password has been reset successfully';
+  static const String resetPasswordSuccess =
+      'Password has been reset successfully';
   static const String passwordRequired = 'Password is required';
-  static const String passwordMinLength = 'Password must be at least 6 characters';
-  static const String passwordUpperCase = 'Password must contain an upper case letter';
-  static const String passwordNumber = 'Password must contain at least one number';
+  static const String passwordMinLength =
+      'Password must be at least 6 characters';
+  static const String passwordUpperCase =
+      'Password must contain an upper case letter';
+  static const String passwordNumber =
+      'Password must contain at least one number';
   static const String confirmPasswordRequired = 'Please confirm your password';
   static const String passwordsNotMatch = 'Passwords do not match';
-
 
   static const String emailRequired = 'Email is required';
   static const String emailInvalid = 'Please enter a valid email address';
@@ -75,5 +85,7 @@ class AppConstants {
   static const String loginRoute = '/LoginView';
   static const String signUpRoute = '/SignupView';
   static const String splashRoute = '/SplashView';
-  static const String testScreenRoute = '/Screentest';
+  static const String examPath = "/Exam";
+  static const String scorePath = "/ScoreView";
+  static const String screentest = "/Screentest";
 }

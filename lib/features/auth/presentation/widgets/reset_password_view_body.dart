@@ -1,3 +1,4 @@
+import 'package:exam_app/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,7 +11,6 @@ import '../cubit/reset_password/reset_password_cubit.dart';
 import '../cubit/reset_password/reset_password_events.dart';
 import '../cubit/reset_password/reset_password_state.dart';
 import 'auth_header.dart';
-import 'custom_button.dart';
 import 'custom_text_field.dart';
 
 class ResetPasswordViewBody extends StatefulWidget {
@@ -111,5 +111,4 @@ class _ResetPasswordViewBodyState extends State<ResetPasswordViewBody> {
       ResetPasswordEvent(_passwordController.text, widget.email),
     );
   }
-
 }

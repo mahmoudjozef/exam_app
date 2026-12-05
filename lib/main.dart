@@ -14,7 +14,7 @@ class ExamApp extends StatelessWidget {
   const ExamApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContextcontext) {
     return ScreenUtilInit(
       designSize: const Size(375, 812),
       minTextAdapt: true,

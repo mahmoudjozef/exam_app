@@ -18,6 +18,31 @@ abstract class DioModule {
 
     dio.interceptors.add(
       InterceptorsWrapper(
+        onError: (error, handler) {
+          if (error.response?.statusCode == 401) {
+            tokenMang.clearCurrentToken();
+          }
+          return handler.next(error);
+        },
+
+        // onRequest: (options, handler) async {
+        //   String? token;
+
+        //   if (tokenMang.hasActiveToken()) {
+        //     token = tokenMang.readCurrentToken();
+        //   } else {
+        //     token = await localDatasource.getToken();
+        //     if (token != null && token.isNotEmpty) {
+        //       tokenMang.saveCurrentToken(token);
+        //     }
+        //   }
+
+        //   if (token != null && token.isNotEmpty) {
+        //     options.headers['Authorization'] = token;
+        //   }
+
+        //   handler.next(options);
+        // },
         onRequest: (options, handler) async {
           String? token;
 
@@ -30,8 +55,19 @@ abstract class DioModule {
             }
           }
 
-          if (token != null && token.isNotEmpty) {
-            options.headers['Authorization'] = 'Bearer $token';
+          // توكن مؤقت للتجربة فقط لو مفيش توكن متخزن
+          const tempToken =
+              "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmNiYjM1MjQ4OGZlNjhjZTlkMWM5OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MDk3MjYwfQ.qNlSvLUYB_NcE84y1EUYKXyMOF0ORo7OJzvm1jj5KW8";
+          final effectiveToken = (token != null && token.isNotEmpty)
+              ? token
+              : tempToken;
+
+          if (effectiveToken.isNotEmpty) {
+            final cleanToken = effectiveToken.replaceFirst(
+              RegExp(r'^Bearer\s+'),
+              '',
+            );
+            options.headers['token'] = cleanToken;
           }
 
           handler.next(options);
