@@ -20,7 +20,7 @@ class GetAllSubjectsCubit extends Cubit<GetAllSubjectsState> {
 
   Timer? _debounce;
 
-  void addEvent(ExamsEvents event) {
+  void addEvent(SubjectsEvents event) {
     switch (event) {
       case GetAllSubjectsEvent():
         _getAllExams();

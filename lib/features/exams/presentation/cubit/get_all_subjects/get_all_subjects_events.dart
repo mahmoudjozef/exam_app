@@ -1,9 +1,9 @@
-sealed class ExamsEvents{}
+sealed class SubjectsEvents{}
 
 
-class GetAllSubjectsEvent extends ExamsEvents{}
+class GetAllSubjectsEvent extends SubjectsEvents{}
 
-class SearchSubjectsEvent extends ExamsEvents{
+class SearchSubjectsEvent extends SubjectsEvents{
   final String query;
 
    SearchSubjectsEvent(this.query);

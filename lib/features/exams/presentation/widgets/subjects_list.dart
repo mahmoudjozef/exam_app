@@ -4,9 +4,11 @@ import 'package:exam_app/features/exams/presentation/cubit/get_all_subjects/get_
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/app_constants.dart';
 import '../../../../../core/theme/app_text_styles.dart';
+import '../views/subject_exam_args.dart';
 import 'subject_card.dart';
 
 class SubjectsList extends StatelessWidget {
@@ -50,16 +52,35 @@ class SubjectsList extends StatelessWidget {
             ),
           );
         }
-
         return ListView.separated(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: subjects.length,
           separatorBuilder: (_, _) => SizedBox(height: 16.h),
-          itemBuilder: (_, index) => SubjectCard(
-            title: subjects[index].title,
-            imagePath: subjects[index].image,
-          ),
+          itemBuilder: (_, index) {
+            final subject = subjects[index];
+            return SubjectCard(
+              onTap: () => context.push(AppConstants.subjectExams,   extra: SubjectExamsArgs(title: subject.title, subjectId: subject.id),),
+              child: SizedBox(
+                height: 80.h,
+                child: Row(
+                  children: [
+                    Image.network(subject.image ?? 'https://pngtree.com/so/Exam', width: 48.w, height: 48.h),
+                    // Icon(Icons.menu_book_rounded, size: 40.sp),
+                    SizedBox(width: 16.w),
+                    Expanded(
+                      child: Text(
+                        subject.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.regular16Black,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
         );
       },
     );
