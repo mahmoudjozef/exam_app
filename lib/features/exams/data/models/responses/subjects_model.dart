@@ -65,6 +65,6 @@ class Subject {
   
   
   SubjectsEntity toEntity(){
-    return SubjectsEntity(name!, icon!);
+    return SubjectsEntity(name!, icon! , id!);
   }
 }
