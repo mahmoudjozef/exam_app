@@ -2,6 +2,7 @@ import 'package:exam_app/config/base_responce/base_responce.dart';
 import 'package:exam_app/config/base_responce/safe_api_call.dart';
 import 'package:exam_app/features/exams/api/api_client/exam_api_client.dart';
 import 'package:exam_app/features/exams/data/datasources/remote/exam_remote_datasource.dart';
+import 'package:exam_app/features/exams/data/models/responses/get_all_exams_on_subject_response_model.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../data/models/responses/subjects_model.dart';
@@ -15,5 +16,10 @@ class ExamRemoteDatasourceImpl implements ExamRemoteDatasource{
   @override
   Future<BaseResponse<GetAllSubjectsModel>> getAllSubjects()async {
     return safeApiCall<GetAllSubjectsModel>(() => examApiClient.getAllSubjects());
+  }
+
+  @override
+  Future<BaseResponse<GetAllExamsOnSubjectResponseModel>> getAllExamsOnSubject(String subjectId) {
+    return safeApiCall<GetAllExamsOnSubjectResponseModel>(() => examApiClient.getAllExamsOnSubject(subjectId));
   }
 }

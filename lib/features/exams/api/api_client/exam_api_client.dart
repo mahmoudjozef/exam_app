@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:exam_app/features/exams/data/models/responses/get_all_exams_on_subject_response_model.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -15,4 +16,9 @@ abstract class ExamApiClient {
 
   @GET(AppEndpoints.subjects)
   Future<GetAllSubjectsModel> getAllSubjects();
+
+  @GET(AppEndpoints.exams)
+  Future<GetAllExamsOnSubjectResponseModel> getAllExamsOnSubject(
+    @Query('subject') String subjectId,
+  );
 }

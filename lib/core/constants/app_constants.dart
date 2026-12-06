@@ -76,6 +76,7 @@ class AppConstants {
   static const String signUpRoute = '/SignupView';
   static const String splashRoute = '/SplashView';
   static const String home = "/home";
+  static const String subjectExams = "/subject-exams";
 
 
   // Explore
@@ -94,4 +95,9 @@ class AppConstants {
   static const String exploreTab = 'Explore';
   static const String resultTab = 'Result';
   static const String profileTab = 'Profile';
+
+  // Subject exams
+  static const String questionLabel = 'Question';
+  static const String minutesLabel = 'Minutes';
+  static const String noExamsOnSubject = 'No exams available for this subject';
 }

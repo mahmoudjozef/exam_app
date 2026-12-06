@@ -8,6 +8,8 @@ import '../../features/auth/presentation/views/signup_view.dart';
 import '../../features/auth/presentation/views/splash_view.dart';
 import '../../features/auth/presentation/views/otp_verification_view.dart';
 import '../../features/auth/presentation/views/forget_password_view.dart';
+import '../../features/exams/presentation/views/subject_exam_args.dart';
+import '../../features/exams/presentation/views/subjects_exams_view.dart';
 import '../../features/home/presentation/views/home_layout_view.dart';
 
 class AppRouter {
@@ -37,7 +39,10 @@ class AppRouter {
         path: AppConstants.loginRoute,
         builder: (context, state) => LoginView(),
       ),
-      GoRoute(path: AppConstants.splashRoute, builder: (context, state) => SplashView()),
+      GoRoute(
+        path: AppConstants.splashRoute,
+        builder: (context, state) => SplashView(),
+      ),
       GoRoute(
         path: AppConstants.signUpRoute,
         builder: (context, state) => SignupView(),
@@ -46,6 +51,19 @@ class AppRouter {
       GoRoute(
         path: AppConstants.home,
         builder: (context, state) => const HomeLayoutView(),
+      ),
+
+      GoRoute(
+        path: AppConstants.subjectExams,
+        builder: (context, state) {
+          final args = state.extra as SubjectExamsArgs;
+          return SubjectExamsView(
+            subjectExamsArgs: SubjectExamsArgs(
+              title: args.title,
+              subjectId: args.subjectId,
+            ),
+          );
+        },
       ),
     ],
   );
