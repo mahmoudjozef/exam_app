@@ -1,12 +1,15 @@
+import 'package:exam_app/core/constants/app_assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../core/constants/app_constants.dart';
 import '../../../../../core/theme/app_text_styles.dart';
 import '../cubit/get_all_exams_on_subject/get_all_exams_on_subject_cubit.dart';
 import '../cubit/get_all_exams_on_subject/get_all_exams_on_subject_events.dart';
 import '../cubit/get_all_exams_on_subject/get_all_exams_on_subject_state.dart';
+import '../views/exam_details_args.dart';
 import 'exam_card.dart';
 
 class ExamsList extends StatelessWidget {
@@ -48,6 +51,15 @@ class ExamsList extends StatelessWidget {
               title: exam.title,
               questionsCount: exam.numberOfQuestions,
               durationInMinutes: exam.duration,
+              onTap: () => context.push(
+                AppConstants.examDetails,
+                extra: ExamDetailsArgs(
+                  subjectTitle: exam.title,
+                  examTitle: exam.title,
+                  questionsCount: exam.numberOfQuestions,
+                  durationInMinutes: exam.duration,
+                ),
+              ),
             );
           },
         );

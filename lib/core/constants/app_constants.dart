@@ -77,6 +77,7 @@ class AppConstants {
   static const String splashRoute = '/SplashView';
   static const String home = "/home";
   static const String subjectExams = "/subject-exams";
+  static const String examDetails = "/exam-details";
 
 
   // Explore
@@ -100,4 +101,10 @@ class AppConstants {
   static const String questionLabel = 'Question';
   static const String minutesLabel = 'Minutes';
   static const String noExamsOnSubject = 'No exams available for this subject';
+
+  // Exam details
+  static const String instructionsTitle = 'Instructions';
+  static const String startButton = 'Start';
+  static const String instructionsPlaceholder =
+      'Lorem ipsum dolor sit amet consectetur.';
 }

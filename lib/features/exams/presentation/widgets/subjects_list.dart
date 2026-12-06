@@ -1,3 +1,4 @@
+import 'package:exam_app/core/constants/app_assets.dart';
 import 'package:exam_app/features/exams/presentation/cubit/get_all_subjects/get_all_subjects_cubit.dart';
 import 'package:exam_app/features/exams/presentation/cubit/get_all_subjects/get_all_subjects_events.dart';
 import 'package:exam_app/features/exams/presentation/cubit/get_all_subjects/get_all_subjects_state.dart';
@@ -65,7 +66,7 @@ class SubjectsList extends StatelessWidget {
                 height: 80.h,
                 child: Row(
                   children: [
-                    Image.network(subject.image ?? 'https://pngtree.com/so/Exam', width: 48.w, height: 48.h),
+                    Image.network(subject.image ?? AppAssets.subjectExamImage, width: 48.w, height: 48.h),
                     // Icon(Icons.menu_book_rounded, size: 40.sp),
                     SizedBox(width: 16.w),
                     Expanded(
