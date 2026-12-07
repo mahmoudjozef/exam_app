@@ -10,13 +10,13 @@ import 'package:injectable/injectable.dart';
 
 @injectable
 class ScoreViewmodel extends Cubit<ScoreState> {
-  final CheckQuestionsUseCase _checkQuestionsUseCase;
-  ScoreViewmodel(this._checkQuestionsUseCase) : super(ScoreState());
+  final CheckGetQuestionsUseCase _checkGetQuestionsUseCase;
+  ScoreViewmodel(this._checkGetQuestionsUseCase) : super(ScoreState());
 
   Future<void> _checkQustionResult(CheckQuestionsRequest request) async {
     emit(state.copyWith(resultState: BaseState(isLoading: true)));
     final BaseResponse<ExamResultEntity> response =
-        await _checkQuestionsUseCase(request);
+        await _checkGetQuestionsUseCase(request);
 
     if (isClosed) return;
 

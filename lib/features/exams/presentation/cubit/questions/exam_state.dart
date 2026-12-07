@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:exam_app/config/base_state/base_state.dart';
+import 'package:exam_app/features/exams/data/models/dto/check_questions_request.dart';
 import 'package:exam_app/features/exams/domain/entities/question_entity.dart';
 
 class ExamState extends Equatable {
@@ -9,13 +10,17 @@ class ExamState extends Equatable {
   final int currentQuestionIndex;
   final int remainingSeconds;
   final bool isSubmitted;
+  final String? errorMessage;
+  final CheckQuestionsRequest? scoreRequest;
 
   const ExamState({
     this.questionState = const BaseState(),
     this.selectedAnswers = const {},
     this.currentQuestionIndex = 0,
-    this.remainingSeconds = 600,
+    this.remainingSeconds = 0,
     this.isSubmitted = false,
+    this.errorMessage,
+    this.scoreRequest,
   });
 
   ExamState copyWith({
@@ -24,6 +29,8 @@ class ExamState extends Equatable {
     int? currentQuestionIndex,
     int? remainingSeconds,
     bool? isSubmitted,
+    String? errorMessage,
+    CheckQuestionsRequest? scoreRequest,
   }) {
     return ExamState(
       questionState: questionState ?? this.questionState,
@@ -31,6 +38,8 @@ class ExamState extends Equatable {
       currentQuestionIndex: currentQuestionIndex ?? this.currentQuestionIndex,
       remainingSeconds: remainingSeconds ?? this.remainingSeconds,
       isSubmitted: isSubmitted ?? this.isSubmitted,
+      errorMessage: errorMessage,
+      scoreRequest: scoreRequest ?? this.scoreRequest,
     );
   }
 
@@ -41,5 +50,7 @@ class ExamState extends Equatable {
     currentQuestionIndex,
     remainingSeconds,
     isSubmitted,
+    errorMessage,
+    scoreRequest,
   ];
 }

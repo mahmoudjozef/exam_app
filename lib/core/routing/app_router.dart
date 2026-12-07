@@ -53,7 +53,7 @@ class AppRouter {
       ),
       GoRoute(
         path: AppConstants.examPath,
-        builder: (context, state) => ExamView(),
+        builder: (context, state) => ExamView(examId: '',),
       ),
       GoRoute(
         path: AppConstants.scorePath,

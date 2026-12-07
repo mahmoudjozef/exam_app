@@ -19,6 +19,9 @@ class AppConstants {
   static const String inCorrectTitelBody = 'Incorrect';
   static const String showresults = 'Show results';
   static const String startAgain = 'Start again';
+  static const String timeOut = "Time out !!";
+  static const String viewScore = "View score";
+  static const String noQuestions = "No questions";
   // Labels (اللي فوق الحقل)
   static const String usernameLabel = 'User name';
   static const String firstNameLabel = 'First name';

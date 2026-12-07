@@ -55,7 +55,6 @@ abstract class DioModule {
             }
           }
 
-          // توكن مؤقت للتجربة فقط لو مفيش توكن متخزن
           const tempToken =
               "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmNiYjM1MjQ4OGZlNjhjZTlkMWM5OSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzk2MDk3MjYwfQ.qNlSvLUYB_NcE84y1EUYKXyMOF0ORo7OJzvm1jj5KW8";
           final effectiveToken = (token != null && token.isNotEmpty)

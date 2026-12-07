@@ -9,12 +9,14 @@ class ResultQuestionModel {
   @JsonKey(name: 'Question')
   final String? question;
   final String? correctAnswer;
+  final String? inCorrectAnswer;
   final Map<String, dynamic>? answers;
 
   ResultQuestionModel({
     this.id,
     this.question,
     this.correctAnswer,
+    this.inCorrectAnswer,
     this.answers,
   });
 

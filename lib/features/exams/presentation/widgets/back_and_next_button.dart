@@ -42,12 +42,15 @@ class BackAndNextButton extends StatelessWidget {
           height: 48.h,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.transparentColor,
+              foregroundColor: AppColors.primaryColor,
+              elevation: 0,
+              side: const BorderSide(color: AppColors.primaryColor, width: 1.5),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
             onPressed: onNextPressed,
-
             child: Text(
               isLastQuestion
                   ? AppConstants.submitButton
