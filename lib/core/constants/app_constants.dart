@@ -75,5 +75,36 @@ class AppConstants {
   static const String loginRoute = '/LoginView';
   static const String signUpRoute = '/SignupView';
   static const String splashRoute = '/SplashView';
-  static const String testScreenRoute = '/Screentest';
+  static const String home = "/home";
+  static const String subjectExams = "/subject-exams";
+  static const String examDetails = "/exam-details";
+
+
+  // Explore
+  static const String surveyTitle = 'Survey';
+  static const String searchHint = 'Search';
+  static const String browseBySubject = 'Browse by subject';
+  static const String language = 'Language';
+  static const String math = 'Math';
+  static const String art = 'Art';
+  static const String science = 'Science';
+  static const String noExamsFound = 'No subjects available';
+  static const String retry = 'Retry';
+  static const String noSearchResults = 'No subjects match your search';
+
+// Bottom navigation
+  static const String exploreTab = 'Explore';
+  static const String resultTab = 'Result';
+  static const String profileTab = 'Profile';
+
+  // Subject exams
+  static const String questionLabel = 'Question';
+  static const String minutesLabel = 'Minutes';
+  static const String noExamsOnSubject = 'No exams available for this subject';
+
+  // Exam details
+  static const String instructionsTitle = 'Instructions';
+  static const String startButton = 'Start';
+  static const String instructionsPlaceholder =
+      'Lorem ipsum dolor sit amet consectetur.';
 }
