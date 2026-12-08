@@ -48,7 +48,6 @@ class AppTextStyles {
     fontStyle: FontStyle.normal,
     color: AppColors.textGray,
   );
-
   static TextStyle get regular13Black => TextStyle(
     fontFamily: 'Inter',
     fontSize: 13.sp,
