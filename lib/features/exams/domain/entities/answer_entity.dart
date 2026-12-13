@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 class AnswerEntity extends Equatable {
   final String? answer;
   final String? key;
-  AnswerEntity({this.answer, this.key});
+  const AnswerEntity({this.answer, this.key});
 
 
   @override

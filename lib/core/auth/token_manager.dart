@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
 
-@injectable
+@lazySingleton
 class TokenManager {
   String? _currentToken;
 

@@ -28,7 +28,7 @@ class _SplashScreenState extends State<SplashView> {
     if (!mounted) return;
 
     if (token != null && token.isNotEmpty) {
-      context.go(AppConstants.screentest);
+      context.go(AppConstants.home);
     } else {
       context.go(AppConstants.loginRoute);
     }
@@ -38,7 +38,10 @@ class _SplashScreenState extends State<SplashView> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SizedBox.expand(
-        child: Image.asset(AppAssets.loginSplash, fit: BoxFit.fill),
+        child: Image.asset(
+          AppAssets.loginSplash,
+          fit: BoxFit.fill,
+        ),
       ),
     );
   }
