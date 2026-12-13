@@ -39,7 +39,7 @@ class SubjectsList extends StatelessWidget {
           );
         }
 
-        final subjects = state.filteredExams;
+        final subjects = state.filteredSubjects;
         if (subjects.isEmpty) {
           return Padding(
             padding: EdgeInsets.only(top: 48.h),

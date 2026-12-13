@@ -58,6 +58,7 @@ class ExamsList extends StatelessWidget {
                   examTitle: exam.title,
                   questionsCount: exam.numberOfQuestions,
                   durationInMinutes: exam.duration,
+                  examId: exam.examId
                 ),
               ),
             );

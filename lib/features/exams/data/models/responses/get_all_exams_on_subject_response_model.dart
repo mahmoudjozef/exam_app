@@ -1,6 +1,8 @@
 import 'package:exam_app/features/exams/domain/entities/exam_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
+
 part 'get_all_exams_on_subject_response_model.g.dart';
+
 @JsonSerializable()
 class GetAllExamsOnSubjectResponseModel {
   @JsonKey(name: "message")
@@ -10,15 +12,14 @@ class GetAllExamsOnSubjectResponseModel {
   @JsonKey(name: "exams")
   List<Exam>? exams;
 
-  GetAllExamsOnSubjectResponseModel({
-    this.message,
-    this.metadata,
-    this.exams,
-  });
+  GetAllExamsOnSubjectResponseModel({this.message, this.metadata, this.exams});
 
-  factory GetAllExamsOnSubjectResponseModel.fromJson(Map<String, dynamic> json) => _$GetAllExamsOnSubjectResponseModelFromJson(json);
+  factory GetAllExamsOnSubjectResponseModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GetAllExamsOnSubjectResponseModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetAllExamsOnSubjectResponseModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetAllExamsOnSubjectResponseModelToJson(this);
 }
 
 @JsonSerializable()
@@ -48,9 +49,13 @@ class Exam {
     this.createdAt,
   });
 
-
-  ExamEntity toEntity(){
-    return ExamEntity(title: title!, duration: duration!, numberOfQuestions: numberOfQuestions!);
+  ExamEntity toEntity() {
+    return ExamEntity(
+      title: title!,
+      duration: duration!,
+      numberOfQuestions: numberOfQuestions!,
+      examId: id!,
+    );
   }
 
   factory Exam.fromJson(Map<String, dynamic> json) => _$ExamFromJson(json);
@@ -67,13 +72,10 @@ class Metadata {
   @JsonKey(name: "limit")
   int? limit;
 
-  Metadata({
-    this.currentPage,
-    this.numberOfPages,
-    this.limit,
-  });
+  Metadata({this.currentPage, this.numberOfPages, this.limit});
 
-  factory Metadata.fromJson(Map<String, dynamic> json) => _$MetadataFromJson(json);
+  factory Metadata.fromJson(Map<String, dynamic> json) =>
+      _$MetadataFromJson(json);
 
   Map<String, dynamic> toJson() => _$MetadataToJson(this);
 }

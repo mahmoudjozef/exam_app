@@ -14,9 +14,9 @@ import 'get_all_subjects_state.dart';
 
 @injectable
 class GetAllSubjectsCubit extends Cubit<GetAllSubjectsState> {
-  GetAllSubjectsCubit(this._allExamsUseCase) : super(GetAllSubjectsState());
+  GetAllSubjectsCubit(this._allSubjectsUseCase) : super(GetAllSubjectsState());
 
-  final GetAllSubjectsUseCase _allExamsUseCase;
+  final GetAllSubjectsUseCase _allSubjectsUseCase;
 
   Timer? _debounce;
 
@@ -44,7 +44,7 @@ class GetAllSubjectsCubit extends Cubit<GetAllSubjectsState> {
 
   Future<void> _getAllExams() async {
     emit(state.copyWith(getAllExamsState: BaseState(isLoading: true)));
-    final response = await _allExamsUseCase.call();
+    final response = await _allSubjectsUseCase.call();
 
     switch (response) {
       case SuccessBaseResponse<List<SubjectsEntity>>():

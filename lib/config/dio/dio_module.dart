@@ -1,4 +1,3 @@
-
 import 'package:dio/dio.dart';
 import 'package:exam_app/core/auth/token_manager.dart';
 import 'package:exam_app/core/constants/app_endpoints.dart';
@@ -9,10 +8,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 @module
 abstract class DioModule {
   @singleton
-  Dio dio(
-      TokenManager tokenMang,
-      AuthLocalDatasource localDatasource,
-      ) {
+  Dio dio(TokenManager tokenMang, AuthLocalDatasource localDatasource) {
     final dio = Dio(
       BaseOptions(
         baseUrl: AppEndpoints.baseUrl,
@@ -21,7 +17,6 @@ abstract class DioModule {
       ),
     );
 
-    // 1. Add Authentication Interceptor
     dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
@@ -31,7 +26,6 @@ abstract class DioModule {
             token = tokenMang.readCurrentToken();
           } else {
             token = await localDatasource.getToken();
-
             if (token != null && token.isNotEmpty) {
               tokenMang.saveCurrentToken(token);
             }

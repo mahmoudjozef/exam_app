@@ -3,14 +3,28 @@ class AppConstants {
 
   // Screen
   static const String signUpTitle = 'Sign up';
+  static const String examTitle = 'Exam';
   static const String signUpButton = 'Signup';
   static const String alreadyHaveAccount = 'Already have an account? ';
   static const String dontHaveAnAccount = 'Dont have an account?';
   static const String rememberMe = 'RememberMe';
   static const String forgetPassword = 'Forget password';
+  static const String testScreenRoute = 'TestScreen';
+  static const String screentest = 'ScreenTest';
 
   static const String login = 'Login';
-
+  static const String backButton = 'Back';
+  static const String nextButton = 'Next';
+  static const String submitButton = 'Submit';
+  static const String examScoreTitel = 'Exam score';
+  static const String yourScoure = 'Your score';
+  static const String correctTitelBody = 'Correct';
+  static const String inCorrectTitelBody = 'Incorrect';
+  static const String showresults = 'Show results';
+  static const String startAgain = 'Start again';
+  static const String timeOut = "Time out !!";
+  static const String viewScore = "View score";
+  static const String noQuestions = "No questions";
   // Labels (اللي فوق الحقل)
   static const String usernameLabel = 'User name';
   static const String firstNameLabel = 'First name';
@@ -75,6 +89,8 @@ class AppConstants {
   static const String loginRoute = '/LoginView';
   static const String signUpRoute = '/SignupView';
   static const String splashRoute = '/SplashView';
+  static const String examPath = "/Exam";
+  static const String scorePath = "/ScoreView";
   static const String home = "/home";
   static const String subjectExams = "/subject-exams";
   static const String examDetails = "/exam-details";

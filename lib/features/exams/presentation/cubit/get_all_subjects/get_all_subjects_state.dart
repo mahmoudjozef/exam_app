@@ -11,7 +11,7 @@ class GetAllSubjectsState extends Equatable {
     this.query = '',
   }) : getAllExamsState = getAllExamsState ?? BaseState<List<SubjectsEntity>>();
 
-  List<SubjectsEntity> get filteredExams {
+  List<SubjectsEntity> get filteredSubjects {
     final exams = getAllExamsState.data ?? [];
     if (query.isEmpty) return exams;
 

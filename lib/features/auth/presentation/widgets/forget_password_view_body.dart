@@ -1,6 +1,7 @@
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
 import 'package:exam_app/core/utils/app_validation.dart';
+import 'package:exam_app/core/widgets/custom_button.dart';
 import 'package:exam_app/features/auth/presentation/cubit/forget_password/forget_password_cubit.dart';
 import 'package:exam_app/features/auth/presentation/cubit/forget_password/forget_password_events.dart';
 import 'package:exam_app/features/auth/presentation/cubit/forget_password/forget_password_state.dart';
@@ -10,7 +11,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_constants.dart';
-import 'custom_button.dart';
+
 import 'auth_header.dart';
 
 class ForgetPasswordViewBody extends StatefulWidget {

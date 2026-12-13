@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_constants.dart';
-import '../../../auth/presentation/widgets/custom_button.dart';
+import '../../../../core/widgets/custom_button.dart';
 import '../views/exam_details_args.dart';
 import 'exam_details_header.dart';
 import 'instructions_list.dart';
@@ -37,7 +38,9 @@ class ExamDetailsViewBody extends StatelessWidget {
               children: [
                 const InstructionsList(),
                 SizedBox(height: 40.h),
-                CustomButton(text: AppConstants.startButton, onPressed: () {}),
+                CustomButton(text: AppConstants.startButton, onPressed: () {
+                  context.push(AppConstants.examPath , extra: args.examId);
+                }),
               ],
             ),
           ),
