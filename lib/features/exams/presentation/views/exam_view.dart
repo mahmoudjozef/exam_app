@@ -119,7 +119,8 @@ class _ExamViewState extends State<ExamView> {
                 BlocBuilder<ExamViewmodel, ExamState>(
                   buildWhen: (previous, current) =>
                       previous.currentQuestionIndex !=
-                      current.currentQuestionIndex,
+                          current.currentQuestionIndex ||
+                      previous.questionState != current.questionState,
                   builder: (context, state) {
                     return ExamQuestionProgress(
                       currentIndex: state.currentQuestionIndex,
@@ -133,7 +134,8 @@ class _ExamViewState extends State<ExamView> {
                     buildWhen: (previous, current) =>
                         previous.currentQuestionIndex !=
                             current.currentQuestionIndex ||
-                        previous.questionState != current.questionState,
+                        previous.questionState != current.questionState ||
+                        previous.selectedAnswers != current.selectedAnswers,
                     listener: (context, state) {
                       if (_pageController.hasClients &&
                           _pageController.page?.round() !=
