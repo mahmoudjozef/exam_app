@@ -11,6 +11,8 @@ class AppConstants {
   static const String forgetPassword = 'Forget password';
   static const String testScreenRoute = 'TestScreen';
   static const String screentest = 'ScreenTest';
+  static const String profileTitle = 'Profile';
+  
 
   static const String login = 'Login';
   static const String backButton = 'Back';

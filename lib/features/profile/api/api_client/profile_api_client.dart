@@ -6,12 +6,12 @@ import 'package:retrofit/http.dart';
 import 'package:dio/dio.dart';
 part 'profile_api_client.g.dart';
 
-@RestApi()
+@RestApi(baseUrl: AppEndpoints.baseUrl)
 @lazySingleton
 abstract class ProfileApiClient {
   @factoryMethod
   factory ProfileApiClient(Dio dio) = _ProfileApiClient;
 
-  @GET(AppEndpoints.baseUrl)
+  @GET(AppEndpoints.getProfileData)
   Future<ProfileResponse> getProfileData();
 }

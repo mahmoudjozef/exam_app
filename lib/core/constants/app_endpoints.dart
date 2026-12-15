@@ -5,7 +5,7 @@ class AppEndpoints {
   static const String signIn = 'auth/signIn';
   static const String questions = 'questions';
   static const String checkquestions = 'questions/check';
-
+  static const String getProfileData = 'auth/profileData';
   static const String forgetPassword = "auth/forgotPassword";
   static const String verifyResetCode = "auth/verifyResetCode";
   static const String resetPassword = "auth/resetPassword";

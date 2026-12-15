@@ -41,7 +41,14 @@ class AppTextStyles {
     letterSpacing: 0,
     color: AppColors.blackColor,
   );
-
+  static TextStyle get medium16Black => TextStyle(
+    fontFamily: 'Inter',
+    fontSize: 18.sp,
+    fontWeight: FontWeight.w300,
+    height: 1.0,
+    letterSpacing: 0,
+    color: AppColors.blackColor,
+  );
   // Body Styles
   static TextStyle get bodySmallGray => const TextStyle(
     fontWeight: FontWeight.w400,
