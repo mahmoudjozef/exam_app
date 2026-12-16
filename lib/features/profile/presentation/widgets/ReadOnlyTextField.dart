@@ -17,6 +17,7 @@ class ReadOnlyTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       readOnly: true,
+      
       decoration: InputDecoration(
         labelText: labelText,
         hintStyle: AppTextStyles.medium16Black,

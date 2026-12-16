@@ -13,7 +13,7 @@ import 'package:injectable/injectable.dart';
 import 'package:retrofit/http.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
-import '../../../../core/constants/app_endpoints.dart';
+
 
 part 'auth_api_client.g.dart';
 

@@ -11,6 +11,7 @@ import 'package:injectable/injectable.dart';
 class ProfileViewModel extends Cubit<ProfileState> {
   GetProfileDataUsecase _getProfileDataUsecase;
   ProfileViewModel(this._getProfileDataUsecase) : super(ProfileState());
+
   Future<void> _getProfileData() async {
     //emit --> loding
     emit(state.copyWith(profileData: BaseState(isLoading: true)));

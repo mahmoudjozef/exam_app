@@ -1,5 +1,6 @@
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/core/constants/app_constants.dart';
+import 'package:exam_app/core/theme/app_colors.dart';
 import 'package:exam_app/core/theme/app_text_styles.dart';
 import 'package:exam_app/features/profile/presentation/cubit/profile/profile_event.dart';
 import 'package:exam_app/features/profile/presentation/cubit/profile/profile_state.dart';
@@ -9,6 +10,7 @@ import 'package:exam_app/features/profile/presentation/widgets/ReadOnlyTextField
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
@@ -23,6 +25,7 @@ class ProfileView extends StatelessWidget {
             AppConstants.profileTitle,
             style: AppTextStyles.medium20Black,
           ),
+          actions: [Icon(Icons.logout_outlined, color: AppColors.errorColor)],
         ),
         body: BlocBuilder<ProfileViewModel, ProfileState>(
           buildWhen: (previous, current) =>
@@ -42,7 +45,7 @@ class ProfileView extends StatelessWidget {
                       onPressed: () => context.read<ProfileViewModel>().onEvent(
                         GetUserData(),
                       ),
-                      child: const Text('Retry'),
+                      child: const Text(AppConstants.retry),
                     ),
                   ],
                 ),
@@ -85,10 +88,10 @@ class ProfileView extends StatelessWidget {
                   ),
                   ReadOnlyTextField(
                     labelText: AppConstants.passwordLabel,
-                    hintText: '******',
+                    hintText: AppConstants.obscurehintText,
                     suffixIcon: TextButton(
                       onPressed: () {},
-                      child: const Text('Change'),
+                      child: const Text(AppConstants.change),
                     ),
                   ),
                   ReadOnlyTextField(
@@ -98,8 +101,20 @@ class ProfileView extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () {},
-                      child: Text('Edit Profile'),
+                      onPressed: user == null
+                          ? null
+                          : () async {
+                              final updated = await context.push<bool>(
+                                AppConstants.editProfilePath,
+                                extra: user,
+                              );
+                              if (updated == true && context.mounted) {
+                                context.read<ProfileViewModel>().onEvent(
+                                  GetUserData(),
+                                );
+                              }
+                            },
+                      child: Text(AppConstants.editProfile),
                     ),
                   ),
                 ],

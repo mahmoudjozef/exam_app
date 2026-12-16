@@ -4,6 +4,8 @@ import 'package:exam_app/features/auth/presentation/views/reset_password_view.da
 import 'package:exam_app/features/exams/data/models/dto/check_questions_request.dart';
 import 'package:exam_app/features/exams/presentation/views/exam_view.dart';
 import 'package:exam_app/features/exams/presentation/views/score_view.dart';
+import 'package:exam_app/features/profile/domain/entities/profile_entity.dart';
+import 'package:exam_app/features/profile/presentation/views/edit_profile_view.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/views/login_view.dart';
@@ -44,7 +46,10 @@ class AppRouter {
         path: AppConstants.loginRoute,
         builder: (context, state) => LoginView(),
       ),
-      GoRoute(path: AppConstants.splashRoute, builder: (context, state) => SplashView()),
+      GoRoute(
+        path: AppConstants.splashRoute,
+        builder: (context, state) => SplashView(),
+      ),
       GoRoute(
         path: AppConstants.testScreenRoute,
         builder: (context, state) => Screentest(),
@@ -55,7 +60,7 @@ class AppRouter {
       ),
       GoRoute(
         path: AppConstants.examPath,
-        builder: (context, state) => ExamView(examId: state.extra as String,),
+        builder: (context, state) => ExamView(examId: state.extra as String),
       ),
       GoRoute(
         path: AppConstants.scorePath,
@@ -91,6 +96,13 @@ class AppRouter {
         path: AppConstants.examDetails,
         builder: (context, state) =>
             ExamDetailsView(args: state.extra as ExamDetailsArgs),
+      ),
+      GoRoute(
+        path: AppConstants.editProfilePath,
+        builder: (context, state) {
+          final user = state.extra as ProfileEntity;
+          return EditProfileView(user: user);
+        },
       ),
     ],
   );
