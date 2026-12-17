@@ -1,9 +1,7 @@
 import 'dart:developer';
-
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/core/constants/app_validation.dart';
 import 'package:exam_app/core/constants/app_constants.dart';
-import 'package:exam_app/core/routing/app_router.dart';
 import 'package:exam_app/core/theme/app_text_styles.dart';
 import 'package:exam_app/features/auth/presentation/cubit/signup/signup_events.dart';
 import 'package:exam_app/features/auth/presentation/cubit/signup/signup_state.dart';

@@ -2,7 +2,6 @@ import 'package:exam_app/config/base_responce/base_responce.dart';
 import 'package:exam_app/features/exams/data/models/dto/check_questions_request.dart';
 import 'package:exam_app/features/exams/domain/entities/exam_result_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/question_entity.dart';
-import 'package:exam_app/config/base_responce/base_responce.dart';
 import 'package:exam_app/features/exams/domain/entities/exam_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/subject_entity.dart';
 abstract interface class ExamRepo {

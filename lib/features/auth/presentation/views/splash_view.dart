@@ -1,7 +1,6 @@
-import 'package:exam_app/config/di/di.dart'; // عدّل المسار حسب ملف getIt عندك
+import 'package:exam_app/config/di/di.dart'; 
 import 'package:exam_app/core/constants/app_assets.dart';
 import 'package:exam_app/core/constants/app_constants.dart';
-import 'package:exam_app/core/routing/app_router.dart';
 import 'package:exam_app/features/auth/data/datasources/local/auth_local_datasource.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';

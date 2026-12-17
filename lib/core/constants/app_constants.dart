@@ -11,7 +11,8 @@ class AppConstants {
   static const String forgetPassword = 'Forget password';
   static const String testScreenRoute = 'TestScreen';
   static const String screentest = 'ScreenTest';
-
+  static const String profileTitle = 'Profile';
+  static const String editProfileTitle = 'EditProfile';
   static const String login = 'Login';
   static const String backButton = 'Back';
   static const String nextButton = 'Next';
@@ -25,11 +26,18 @@ class AppConstants {
   static const String timeOut = "Time out !!";
   static const String viewScore = "View score";
   static const String noQuestions = "No questions";
+  static const String change = "Change";
+  static const String editProfile = 'Edit Profile';
+  static const String update = 'Update';
+  static const String resetPasswordTitle = 'Reset password';
+  static const String currentPasswordLabel = 'Current password';
+  static const String updateButton = 'Update';
   // Labels (اللي فوق الحقل)
   static const String usernameLabel = 'User name';
   static const String firstNameLabel = 'First name';
   static const String lastNameLabel = 'Last name';
   static const String emailLabel = 'Email';
+  static const String newPasswordLabel = 'New password';
   static const String passwordLabel = 'Password';
   static const String confirmPasswordLabel = 'Confirm password';
   static const String phoneLabel = 'Phone number';
@@ -37,15 +45,17 @@ class AppConstants {
   // Hints (اللي جوه الحقل)
   static const String usernameHint = 'Enter your user name';
   static const String firstNameHint = 'Enter first name';
+  static const String currentPasswordHint = 'Current password';
+  static const String newPasswordHint = 'New password';
   static const String lastNameHint = 'Enter last name';
   static const String emailHint = 'Enter your email';
   static const String passwordHint = 'Enter password';
   static const String confirmPasswordHint = 'Confirm password';
   static const String phoneHint = 'Enter phone number';
+  static const String obscurehintText = '*******';
 
   // Messages
   static const String signupSuccess = 'Account created successfully';
-
 
   // Common
   static const String passwordAppBarTitle = 'Password';
@@ -65,19 +75,20 @@ class AppConstants {
   static const String resend = 'Resend';
 
   // Reset password
-  static const String resetPasswordTitle = 'Reset password';
   static const String resetPasswordSubtitle =
       'Password must not be empty and must contain 6 characters with upper case letter and one number at least';
-  static const String newPasswordLabel = 'New password';
   static const String resendCodeSuccess = 'Code has been sent to your email';
-  static const String resetPasswordSuccess = 'Password has been reset successfully';
+  static const String resetPasswordSuccess =
+      'Password has been reset successfully';
   static const String passwordRequired = 'Password is required';
-  static const String passwordMinLength = 'Password must be at least 6 characters';
-  static const String passwordUpperCase = 'Password must contain an upper case letter';
-  static const String passwordNumber = 'Password must contain at least one number';
+  static const String passwordMinLength =
+      'Password must be at least 6 characters';
+  static const String passwordUpperCase =
+      'Password must contain an upper case letter';
+  static const String passwordNumber =
+      'Password must contain at least one number';
   static const String confirmPasswordRequired = 'Please confirm your password';
   static const String passwordsNotMatch = 'Passwords do not match';
-
 
   static const String emailRequired = 'Email is required';
   static const String emailInvalid = 'Please enter a valid email address';
@@ -94,8 +105,8 @@ class AppConstants {
   static const String home = "/home";
   static const String subjectExams = "/subject-exams";
   static const String examDetails = "/exam-details";
-
-
+  static const String editProfilePath = '/edit-profile';
+  static const String changePasswordPath = '/change-password';
   // Explore
   static const String surveyTitle = 'Survey';
   static const String searchHint = 'Search';
@@ -108,7 +119,7 @@ class AppConstants {
   static const String retry = 'Retry';
   static const String noSearchResults = 'No subjects match your search';
 
-// Bottom navigation
+  // Bottom navigation
   static const String exploreTab = 'Explore';
   static const String resultTab = 'Result';
   static const String profileTab = 'Profile';
