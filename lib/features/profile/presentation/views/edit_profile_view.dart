@@ -3,6 +3,7 @@ import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/core/constants/app_validation.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
 import 'package:exam_app/core/theme/app_text_styles.dart';
+import 'package:exam_app/features/profile/domain/entities/logout_entity.dart';
 import 'package:exam_app/features/profile/domain/entities/profile_entity.dart';
 import 'package:exam_app/features/profile/presentation/cubit/edit_profile/edit_profile_event.dart';
 import 'package:exam_app/features/profile/presentation/cubit/edit_profile/edit_profile_state.dart';
@@ -14,7 +15,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class EditProfileView extends StatefulWidget {
-  const EditProfileView({super.key, required this.user});
+  const EditProfileView({
+    super.key,
+    required this.user,
+  });
 
   final ProfileEntity user;
 
@@ -138,7 +142,9 @@ class _EditProfileViewState extends State<EditProfileView> {
                     labelText: AppConstants.passwordLabel,
                     hintText: AppConstants.obscurehintText,
                     suffixIcon: TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        context.push(AppConstants.changePasswordPath);
+                      },
                       child: const Text(AppConstants.change),
                     ),
                   ),

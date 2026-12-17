@@ -1,5 +1,8 @@
 import 'package:exam_app/core/constants/app_endpoints.dart';
+import 'package:exam_app/features/profile/data/models/dto/change_password_request.dart';
 import 'package:exam_app/features/profile/data/models/dto/edit_profile_request.dart';
+import 'package:exam_app/features/profile/data/models/responses/change_password_response.dart';
+import 'package:exam_app/features/profile/data/models/responses/logout_response.dart';
 import 'package:exam_app/features/profile/data/models/responses/profile_response.dart';
 import 'package:injectable/injectable.dart';
 import 'package:retrofit/error_logger.dart';
@@ -18,4 +21,12 @@ abstract class ProfileApiClient {
 
   @PUT(AppEndpoints.editProfile)
   Future<ProfileResponse> editProfileData(@Body() EditProfileRequest request);
+
+  @GET(AppEndpoints.logout)
+  Future<LogoutResponse> logout();
+
+  @PATCH(AppEndpoints.changePassword)
+  Future<ChangePasswordResponse> changePassword(
+    @Body() ChangePasswordRequest request,
+  );
 }

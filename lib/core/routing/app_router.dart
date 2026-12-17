@@ -5,6 +5,7 @@ import 'package:exam_app/features/exams/data/models/dto/check_questions_request.
 import 'package:exam_app/features/exams/presentation/views/exam_view.dart';
 import 'package:exam_app/features/exams/presentation/views/score_view.dart';
 import 'package:exam_app/features/profile/domain/entities/profile_entity.dart';
+import 'package:exam_app/features/profile/presentation/views/change_password_view.dart';
 import 'package:exam_app/features/profile/presentation/views/edit_profile_view.dart';
 import 'package:go_router/go_router.dart';
 
@@ -103,6 +104,10 @@ class AppRouter {
           final user = state.extra as ProfileEntity;
           return EditProfileView(user: user);
         },
+      ),
+      GoRoute(
+        path: AppConstants.changePasswordPath,
+        builder: (context, state) => const ChangePasswordView(),
       ),
     ],
   );

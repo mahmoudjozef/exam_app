@@ -29,12 +29,15 @@ class AppConstants {
   static const String change = "Change";
   static const String editProfile = 'Edit Profile';
   static const String update = 'Update';
-
+  static const String resetPasswordTitle = 'Reset password';
+  static const String currentPasswordLabel = 'Current password';
+  static const String updateButton = 'Update';
   // Labels (اللي فوق الحقل)
   static const String usernameLabel = 'User name';
   static const String firstNameLabel = 'First name';
   static const String lastNameLabel = 'Last name';
   static const String emailLabel = 'Email';
+  static const String newPasswordLabel = 'New password';
   static const String passwordLabel = 'Password';
   static const String confirmPasswordLabel = 'Confirm password';
   static const String phoneLabel = 'Phone number';
@@ -42,6 +45,8 @@ class AppConstants {
   // Hints (اللي جوه الحقل)
   static const String usernameHint = 'Enter your user name';
   static const String firstNameHint = 'Enter first name';
+  static const String currentPasswordHint = 'Current password';
+  static const String newPasswordHint = 'New password';
   static const String lastNameHint = 'Enter last name';
   static const String emailHint = 'Enter your email';
   static const String passwordHint = 'Enter password';
@@ -70,10 +75,8 @@ class AppConstants {
   static const String resend = 'Resend';
 
   // Reset password
-  static const String resetPasswordTitle = 'Reset password';
   static const String resetPasswordSubtitle =
       'Password must not be empty and must contain 6 characters with upper case letter and one number at least';
-  static const String newPasswordLabel = 'New password';
   static const String resendCodeSuccess = 'Code has been sent to your email';
   static const String resetPasswordSuccess =
       'Password has been reset successfully';
@@ -103,7 +106,7 @@ class AppConstants {
   static const String subjectExams = "/subject-exams";
   static const String examDetails = "/exam-details";
   static const String editProfilePath = '/edit-profile';
-
+  static const String changePasswordPath = '/change-password';
   // Explore
   static const String surveyTitle = 'Survey';
   static const String searchHint = 'Search';
