@@ -32,18 +32,6 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
     super.dispose();
   }
 
-  void _onUpdatePressed(BuildContext context) {
-    if (_formKey.currentState?.validate() ?? false) {
-      context.read<ChangePasswordViewModel>().onEvent(
-        SubmitChangePasswordEvent(
-          currentPassword: _currentPasswordController.text,
-          newPassword: _newPasswordController.text,
-          confirmPassword: _confirmPasswordController.text,
-        ),
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ChangePasswordViewModel>(
@@ -55,13 +43,15 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
           final result = state.changePasswordState;
           if (result.data != null) {
             if (result.data?.message != null) {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(result.data!.message!)));
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(result.data!.message!)),
+              );
             }
             context.pop(true);
           } else if (result.errorMessage != null) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text(result.errorMessage!)));
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(result.errorMessage!)),
+            );
           }
         },
         child: Scaffold(
@@ -129,7 +119,20 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                         child: ElevatedButton(
                           onPressed: isLoading
                               ? null
-                              : () => _onUpdatePressed(context),
+                              : () {
+                                  if (_formKey.currentState?.validate() ??
+                                      false) {
+                                    context.read<ChangePasswordViewModel>().onEvent(
+                                      SubmitChangePasswordEvent(
+                                        currentPassword:
+                                            _currentPasswordController.text,
+                                        newPassword: _newPasswordController.text,
+                                        confirmPassword:
+                                            _confirmPasswordController.text,
+                                      ),
+                                    );
+                                  }
+                                },
                           child: isLoading
                               ? SizedBox(
                                   width: 20.r,

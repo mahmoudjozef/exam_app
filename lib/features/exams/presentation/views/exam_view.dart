@@ -9,6 +9,7 @@ import 'package:exam_app/features/exams/presentation/widgets/back_and_next_butto
 import 'package:exam_app/features/exams/presentation/widgets/exam_question_content.dart';
 import 'package:exam_app/features/exams/presentation/widgets/exam_question_progress.dart';
 import 'package:exam_app/features/exams/presentation/widgets/exam_timer.dart';
+import 'package:exam_app/features/exams/presentation/views/score_view.dart';
 import 'package:exam_app/features/exams/presentation/widgets/time_out_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -66,7 +67,13 @@ class _ExamViewState extends State<ExamView> {
       child: BlocListener<ExamViewmodel, ExamState>(
         listener: (context, state) {
           if (state.scoreRequest != null) {
-            context.go(AppConstants.scorePath, extra: state.scoreRequest);
+            context.go(
+              AppConstants.scorePath,
+              extra: ScoreArgs(
+                request: state.scoreRequest!,
+                examId: widget.examId,
+              ),
+            );
             return;
           }
           if (state.errorMessage != null) {

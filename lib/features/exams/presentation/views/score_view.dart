@@ -11,20 +11,37 @@ import 'package:exam_app/features/exams/presentation/widgets/score_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+
+/// Data passed to the score route (the answers + which exam it was).
+class ScoreArgs {
+  final CheckQuestionsRequest request;
+  final String examId;
+  const ScoreArgs({required this.request, required this.examId});
+}
 
 class ScoreView extends StatelessWidget {
-  const ScoreView({super.key, required this.request});
+  const ScoreView({super.key, required this.request, required this.examId});
   final CheckQuestionsRequest request;
+  final String examId;
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ScoreViewmodel>(
       create: (context) =>
           getIt<ScoreViewmodel>()..onEvent(CheckQuestionsEvent(request)),
-      child: Scaffold(
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) context.go(AppConstants.home);
+        },
+        child: Scaffold(
         appBar: AppBar(
-          automaticallyImplyLeading: true,
+          automaticallyImplyLeading: false,
           title: Text(AppConstants.examScoreTitel),
-          leading: Icon(Icons.arrow_back),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => context.go(AppConstants.home),
+          ),
         ),
         body: Padding(
           padding: const EdgeInsets.all(16),
@@ -73,12 +90,14 @@ class ScoreView extends StatelessWidget {
               CustomButton(text: AppConstants.showresults, onPressed: () {}),
               CustomButton(
                 text: AppConstants.startAgain,
-                onPressed: () {},
+                onPressed: () =>
+                    context.go(AppConstants.examPath, extra: examId),
                 isOutlined: true,
               ),
             ],
           ),
         ),
+      ),
       ),
     );
   }
