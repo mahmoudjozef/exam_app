@@ -20,13 +20,13 @@ class ChangePasswordView extends StatefulWidget {
 
 class _ChangePasswordViewState extends State<ChangePasswordView> {
   final _formKey = GlobalKey<FormState>();
-  final _currentPasswordController = TextEditingController();
+  final _passwordController = TextEditingController();
   final _newPasswordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
   @override
   void dispose() {
-    _currentPasswordController.dispose();
+    _passwordController.dispose();
     _newPasswordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
@@ -36,7 +36,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
     if (_formKey.currentState?.validate() ?? false) {
       context.read<ChangePasswordViewModel>().onEvent(
         SubmitChangePasswordEvent(
-          currentPassword: _currentPasswordController.text,
+          password: _passwordController.text,
           newPassword: _newPasswordController.text,
           confirmPassword: _confirmPasswordController.text,
         ),
@@ -90,15 +90,14 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                     spacing: 24.h,
                     children: [
                       TextFormField(
-                        controller: _currentPasswordController,
+                        controller: _passwordController,
                         obscureText: true,
                         enabled: !isLoading,
                         decoration: InputDecoration(
-                          labelText: AppConstants.currentPasswordLabel,
-                          hintText: AppConstants.currentPasswordHint,
+                          labelText: AppConstants.passwordLabel,
+                          hintText: AppConstants.passwordHint,
                         ),
-                        validator: (value) =>
-                            AppValidation.currentPassword(value),
+                        validator: (value) => AppValidation.password(value),
                       ),
                       TextFormField(
                         controller: _newPasswordController,

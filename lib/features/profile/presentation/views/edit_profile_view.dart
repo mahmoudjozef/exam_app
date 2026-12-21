@@ -3,7 +3,6 @@ import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/core/constants/app_validation.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
 import 'package:exam_app/core/theme/app_text_styles.dart';
-import 'package:exam_app/features/profile/domain/entities/logout_entity.dart';
 import 'package:exam_app/features/profile/domain/entities/profile_entity.dart';
 import 'package:exam_app/features/profile/presentation/cubit/edit_profile/edit_profile_event.dart';
 import 'package:exam_app/features/profile/presentation/cubit/edit_profile/edit_profile_state.dart';
@@ -15,10 +14,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class EditProfileView extends StatefulWidget {
-  const EditProfileView({
-    super.key,
-    required this.user,
-  });
+  const EditProfileView({super.key, required this.user});
 
   final ProfileEntity user;
 
@@ -91,7 +87,6 @@ class _EditProfileViewState extends State<EditProfileView> {
               spacing: 24.h,
               children: [
                 const ProfileAvatar(),
-
                 TextFormField(
                   controller: usernameController,
                   validator: (val) => AppValidation.userName(val),
@@ -99,7 +94,6 @@ class _EditProfileViewState extends State<EditProfileView> {
                     labelText: AppConstants.usernameLabel,
                   ),
                 ),
-
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -124,7 +118,6 @@ class _EditProfileViewState extends State<EditProfileView> {
                     ),
                   ],
                 ),
-
                 TextFormField(
                   controller: emailController,
                   keyboardType: TextInputType.emailAddress,
@@ -133,7 +126,6 @@ class _EditProfileViewState extends State<EditProfileView> {
                     labelText: AppConstants.emailLabel,
                   ),
                 ),
-
                 TextFormField(
                   controller: passwordController,
                   readOnly: true,
@@ -178,37 +170,50 @@ class _EditProfileViewState extends State<EditProfileView> {
                     buildWhen: (previous, current) =>
                         previous.profileData != current.profileData,
                     builder: (context, state) {
-                      return ElevatedButton(
-                        onPressed: state.profileData.isLoading
-                            ? null
-                            : () {
-                                if (!_formKey.currentState!.validate()) return;
+                      return ListenableBuilder(
+                        listenable: Listenable.merge([
+                          emailController,
+                          firstNameController,
+                          lastNameController,
+                          phoneController,
+                          usernameController,
+                        ]),
+                        builder: (context, _) {
+                          return ElevatedButton(
+                            onPressed:
+                                state.profileData.isLoading || !_hasChanges
+                                ? null
+                                : () {
+                                    if (!_formKey.currentState!.validate())
+                                      return;
 
-                                if (!_hasChanges) {
-                                  context.pop(false);
-                                  return;
-                                }
-
-                                context.read<EditProfileViewModel>().onEvent(
-                                  ChangeProfileData(
-                                    email: emailController.text.trim(),
-                                    firstName: firstNameController.text.trim(),
-                                    lastName: lastNameController.text.trim(),
-                                    phone: phoneController.text.trim(),
-                                    username: usernameController.text.trim(),
-                                  ),
-                                );
-                              },
-                        child: state.profileData.isLoading
-                            ? const SizedBox(
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: AppColors.lightGray,
-                                ),
-                              )
-                            : const Text(AppConstants.update),
+                                    context
+                                        .read<EditProfileViewModel>()
+                                        .onEvent(
+                                          ChangeProfileData(
+                                            email: emailController.text.trim(),
+                                            firstName: firstNameController.text
+                                                .trim(),
+                                            lastName: lastNameController.text
+                                                .trim(),
+                                            phone: phoneController.text.trim(),
+                                            username: usernameController.text
+                                                .trim(),
+                                          ),
+                                        );
+                                  },
+                            child: state.profileData.isLoading
+                                ? const SizedBox(
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: AppColors.lightGray,
+                                    ),
+                                  )
+                                : const Text(AppConstants.update),
+                          );
+                        },
                       );
                     },
                   ),

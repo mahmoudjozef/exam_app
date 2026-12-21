@@ -49,15 +49,7 @@ class AppValidation {
     return null;
   }
 
-  static String? currentPassword(String? v) {
-    if (v == null || v.isEmpty) {
-      return ValidationConstants.passwordRequired;
-    }
-    if (v.length < 8) {
-      return ValidationConstants.passwordTooShort;
-    }
-    return null;
-  }
+
 
   static String? rePassword(String? v, String passCtrl) {
     if (v == null || v.isEmpty) {
