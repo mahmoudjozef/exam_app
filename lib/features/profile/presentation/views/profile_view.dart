@@ -24,7 +24,7 @@ class ProfileView extends StatelessWidget {
             previous.logoutState != current.logoutState,
         listener: (context, state) {
           if (state.logoutState.data != null) {
-            context.go('/login');
+            context.go(AppConstants.loginRoute);
           } else if (state.logoutState.errorMessage != null) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.logoutState.errorMessage!)),
