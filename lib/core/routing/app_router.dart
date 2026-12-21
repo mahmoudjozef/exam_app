@@ -22,7 +22,7 @@ import '../../features/home/presentation/views/home_layout_view.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: AppConstants.splashRoute,
+    initialLocation: AppConstants.loginRoute,
     routes: [
       GoRoute(
         path: AppConstants.forgetPasswordPath,

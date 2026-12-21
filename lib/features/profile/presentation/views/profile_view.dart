@@ -1,4 +1,5 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/core/animate/app_animations.dart';
 import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
 import 'package:exam_app/core/theme/app_text_styles.dart';
@@ -99,63 +100,85 @@ class ProfileView extends StatelessWidget {
                 child: Column(
                   spacing: 24.h,
                   children: [
-                    ProfileAvatar(),
-                    ReadOnlyTextField(
-                      labelText: AppConstants.usernameLabel,
-                      hintText: user?.username ?? '',
+                    AppAnimations.animateItem(
+                      ProfileAvatar(),
+                      0,
+                      withScale: true,
                     ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: ReadOnlyTextField(
-                            labelText: AppConstants.firstNameLabel,
-                            hintText: user?.firstName ?? '',
-                          ),
-                        ),
-                        SizedBox(width: 16.w),
-                        Expanded(
-                          child: ReadOnlyTextField(
-                            labelText: AppConstants.lastNameLabel,
-                            hintText: user?.lastName ?? '',
-                          ),
-                        ),
-                      ],
-                    ),
-                    ReadOnlyTextField(
-                      labelText: AppConstants.emailLabel,
-                      hintText: user?.email ?? '',
-                    ),
-                    ReadOnlyTextField(
-                      labelText: AppConstants.passwordLabel,
-                      hintText: AppConstants.obscurehintText,
-                      suffixIcon: TextButton(
-                        onPressed: () {},
-                        child: const Text(AppConstants.change),
+                    AppAnimations.animateItem(
+                      ReadOnlyTextField(
+                        labelText: AppConstants.usernameLabel,
+                        hintText: user?.username ?? '',
                       ),
+                      1,
                     ),
-                    ReadOnlyTextField(
-                      labelText: AppConstants.phoneLabel,
-                      hintText: user?.phone ?? '',
+                    AppAnimations.animateItem(
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: ReadOnlyTextField(
+                              labelText: AppConstants.firstNameLabel,
+                              hintText: user?.firstName ?? '',
+                            ),
+                          ),
+                          SizedBox(width: 16.w),
+                          Expanded(
+                            child: ReadOnlyTextField(
+                              labelText: AppConstants.lastNameLabel,
+                              hintText: user?.lastName ?? '',
+                            ),
+                          ),
+                        ],
+                      ),
+                      2,
                     ),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: user == null
-                            ? null
-                            : () async {
-                                final updated = await context.push<bool>(
-                                  AppConstants.editProfilePath,
-                                  extra: user,
-                                );
-                                if (updated == true && context.mounted) {
-                                  context.read<ProfileViewModel>().onEvent(
-                                    GetUserData(),
+                    AppAnimations.animateItem(
+                      ReadOnlyTextField(
+                        labelText: AppConstants.emailLabel,
+                        hintText: user?.email ?? '',
+                      ),
+                      3,
+                    ),
+                    AppAnimations.animateItem(
+                      ReadOnlyTextField(
+                        labelText: AppConstants.passwordLabel,
+                        hintText: AppConstants.obscurehintText,
+                        suffixIcon: TextButton(
+                          onPressed: () {},
+                          child: const Text(AppConstants.change),
+                        ),
+                      ),
+                      4,
+                    ),
+                    AppAnimations.animateItem(
+                      ReadOnlyTextField(
+                        labelText: AppConstants.phoneLabel,
+                        hintText: user?.phone ?? '',
+                      ),
+                      5,
+                    ),
+                    AppAnimations.animateItem(
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: user == null
+                              ? null
+                              : () async {
+                                  final updated = await context.push<bool>(
+                                    AppConstants.editProfilePath,
+                                    extra: user,
                                   );
-                                }
-                              },
-                        child: Text(AppConstants.editProfile),
+                                  if (updated == true && context.mounted) {
+                                    context.read<ProfileViewModel>().onEvent(
+                                      GetUserData(),
+                                    );
+                                  }
+                                },
+                          child: Text(AppConstants.editProfile),
+                        ),
                       ),
+                      6,
                     ),
                   ],
                 ),
