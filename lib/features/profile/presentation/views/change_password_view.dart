@@ -20,16 +20,28 @@ class ChangePasswordView extends StatefulWidget {
 
 class _ChangePasswordViewState extends State<ChangePasswordView> {
   final _formKey = GlobalKey<FormState>();
-  final _currentPasswordController = TextEditingController();
+  final _passwordController = TextEditingController();
   final _newPasswordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
 
   @override
   void dispose() {
-    _currentPasswordController.dispose();
+    _passwordController.dispose();
     _newPasswordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
+  }
+
+  void _onUpdatePressed(BuildContext context) {
+    if (_formKey.currentState?.validate() ?? false) {
+      context.read<ChangePasswordViewModel>().onEvent(
+        SubmitChangePasswordEvent(
+          password: _passwordController.text,
+          newPassword: _newPasswordController.text,
+          confirmPassword: _confirmPasswordController.text,
+        ),
+      );
+    }
   }
 
   @override
@@ -43,15 +55,13 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
           final result = state.changePasswordState;
           if (result.data != null) {
             if (result.data?.message != null) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(result.data!.message!)),
-              );
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(result.data!.message!)));
             }
             context.pop(true);
           } else if (result.errorMessage != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(result.errorMessage!)),
-            );
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(result.errorMessage!)));
           }
         },
         child: Scaffold(
@@ -80,15 +90,14 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                     spacing: 24.h,
                     children: [
                       TextFormField(
-                        controller: _currentPasswordController,
+                        controller: _passwordController,
                         obscureText: true,
                         enabled: !isLoading,
                         decoration: InputDecoration(
-                          labelText: AppConstants.currentPasswordLabel,
-                          hintText: AppConstants.currentPasswordHint,
+                          labelText: AppConstants.passwordLabel,
+                          hintText: AppConstants.passwordHint,
                         ),
-                        validator: (value) =>
-                            AppValidation.currentPassword(value),
+                        validator: (value) => AppValidation.password(value),
                       ),
                       TextFormField(
                         controller: _newPasswordController,
@@ -119,20 +128,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                         child: ElevatedButton(
                           onPressed: isLoading
                               ? null
-                              : () {
-                                  if (_formKey.currentState?.validate() ??
-                                      false) {
-                                    context.read<ChangePasswordViewModel>().onEvent(
-                                      SubmitChangePasswordEvent(
-                                        currentPassword:
-                                            _currentPasswordController.text,
-                                        newPassword: _newPasswordController.text,
-                                        confirmPassword:
-                                            _confirmPasswordController.text,
-                                      ),
-                                    );
-                                  }
-                                },
+                              : () => _onUpdatePressed(context),
                           child: isLoading
                               ? SizedBox(
                                   width: 20.r,

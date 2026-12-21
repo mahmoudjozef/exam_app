@@ -7,7 +7,7 @@ import 'package:exam_app/features/profile/domain/entities/profile_entity.dart';
 
 abstract interface class ProfileRepo {
   Future<BaseResponse<ProfileEntity>> getProfileData();
-  Future<BaseResponse<ProfileEntity>> eidtProfileData(
+  Future<BaseResponse<ProfileEntity>> editProfileData(
     EditProfileRequest request,
   );
   Future<BaseResponse<LogoutEntity>> logOut();
