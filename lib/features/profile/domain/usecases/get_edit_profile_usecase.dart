@@ -9,6 +9,6 @@ class GetEditProfileUsecase {
   final ProfileRepo _profileRepo;
   GetEditProfileUsecase(this._profileRepo);
   Future<BaseResponse<ProfileEntity>> call(EditProfileRequest request) {
-    return _profileRepo.eidtProfileData(request);
+    return _profileRepo.editProfileData(request);
   }
 }

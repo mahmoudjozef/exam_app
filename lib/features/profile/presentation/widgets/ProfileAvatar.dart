@@ -1,3 +1,4 @@
+import 'package:exam_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,7 +29,7 @@ class ProfileAvatar extends StatelessWidget {
           child: Container(
             padding: EdgeInsets.all(6.r),
             decoration: BoxDecoration(
-              color: const Color(0xFF5D6BB2),
+              color:  AppColors.avatarBackground,
               borderRadius: BorderRadius.circular(8.r),
             ),
             child: Icon(

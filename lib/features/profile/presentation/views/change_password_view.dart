@@ -21,33 +21,29 @@ class ChangePasswordView extends StatefulWidget {
 
 class _ChangePasswordViewState extends State<ChangePasswordView> {
   final _formKey = GlobalKey<FormState>();
-  final _currentPasswordController = TextEditingController();
+  final _passwordController = TextEditingController();
   final _newPasswordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
   int _shakeTrigger = 0;
 
   @override
   void dispose() {
-    _currentPasswordController.dispose();
+    _passwordController.dispose();
     _newPasswordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
   }
 
   void _onUpdatePressed(BuildContext context) {
-    final isValid = _formKey.currentState?.validate() ?? false;
-    if (!isValid) {
-      setState(() => _shakeTrigger++);
-      return;
+    if (_formKey.currentState?.validate() ?? false) {
+      context.read<ChangePasswordViewModel>().onEvent(
+        SubmitChangePasswordEvent(
+          password: _passwordController.text,
+          newPassword: _newPasswordController.text,
+          confirmPassword: _confirmPasswordController.text,
+        ),
+      );
     }
-
-    context.read<ChangePasswordViewModel>().onEvent(
-      SubmitChangePasswordEvent(
-        currentPassword: _currentPasswordController.text,
-        newPassword: _newPasswordController.text,
-        confirmPassword: _confirmPasswordController.text,
-      ),
-    );
   }
 
   @override
@@ -91,82 +87,78 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
 
               return SingleChildScrollView(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 24.h),
-                child: AppAnimations.shakeError(
-                  triggerKey: _shakeTrigger,
-                  Form(
-                    key: _formKey,
-                    child: Column(
-                      spacing: 24.h,
-                      children: [
-                        AppAnimations.loginFormItem(
-                          TextFormField(
-                            controller: _currentPasswordController,
-                            obscureText: true,
-                            enabled: !isLoading,
-                            decoration: InputDecoration(
-                              labelText: AppConstants.currentPasswordLabel,
-                              hintText: AppConstants.currentPasswordHint,
-                            ),
-                            validator: (value) =>
-                                AppValidation.currentPassword(value),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    spacing: 24.h,
+                    children: [
+                      AppAnimations.loginFormItem(
+                        TextFormField(
+                          controller: _passwordController,
+                          obscureText: true,
+                          enabled: !isLoading,
+                          decoration: InputDecoration(
+                            labelText: AppConstants.passwordLabel,
+                            hintText: AppConstants.passwordHint,
                           ),
-                          0,
+                          validator: (value) => AppValidation.password(value),
                         ),
-                        AppAnimations.loginFormItem(
-                          TextFormField(
-                            controller: _newPasswordController,
-                            obscureText: true,
-                            enabled: !isLoading,
-                            decoration: InputDecoration(
-                              labelText: AppConstants.newPasswordLabel,
-                              hintText: AppConstants.newPasswordHint,
-                            ),
-                            validator: (value) => AppValidation.password(value),
+                        0,
+                      ),
+                      AppAnimations.loginFormItem(
+                        TextFormField(
+                          controller: _newPasswordController,
+                          obscureText: true,
+                          enabled: !isLoading,
+                          decoration: InputDecoration(
+                            labelText: AppConstants.newPasswordLabel,
+                            hintText: AppConstants.newPasswordHint,
                           ),
-                          1,
+                          validator: (value) => AppValidation.password(value),
                         ),
-                        AppAnimations.loginFormItem(
-                          TextFormField(
-                            controller: _confirmPasswordController,
-                            obscureText: true,
-                            enabled: !isLoading,
-                            decoration: InputDecoration(
-                              labelText: AppConstants.confirmPasswordLabel,
-                              hintText: AppConstants.confirmPasswordHint,
-                            ),
-                            validator: (value) => AppValidation.rePassword(
-                              value,
-                              _newPasswordController.text,
-                            ),
+                        1,
+                      ),
+                      AppAnimations.loginFormItem(
+                        TextFormField(
+                          controller: _confirmPasswordController,
+                          obscureText: true,
+                          enabled: !isLoading,
+                          decoration: InputDecoration(
+                            labelText: AppConstants.confirmPasswordLabel,
+                            hintText: AppConstants.confirmPasswordHint,
                           ),
-                          2,
+                          validator: (value) => AppValidation.rePassword(
+                            value,
+                            _newPasswordController.text,
+                          ),
                         ),
-                        SizedBox(height: 8.h),
-                        AppAnimations.loginFormItem(
-                          SizedBox(
-                            width: double.infinity,
-                            child: ElevatedButton(
-                              onPressed: isLoading
-                                  ? null
-                                  : () => _onUpdatePressed(context),
-                              child: AppAnimations.submitSwitcher(
-                                isLoading: isLoading,
-                                loadingWidget: SizedBox(
-                                  width: 20.r,
-                                  height: 20.r,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: AppColors.white,
-                                  ),
+                        2,
+                      ),
+                      SizedBox(height: 8.h),
+                      AppAnimations.loginFormItem(
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: isLoading
+                                ? null
+                                : () => _onUpdatePressed(context),
+                            child: AppAnimations.submitSwitcher(
+                              isLoading: isLoading,
+                              loadingWidget: SizedBox(
+                                width: 20.r,
+                                height: 20.r,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: AppColors.white,
                                 ),
-                                child: Text(AppConstants.updateButton),
                               ),
+                              child: Text(AppConstants.updateButton),
                             ),
                           ),
-                          3,
                         ),
-                      ],
-                    ),
+                        3,
+                      ),
+                    ],
                   ),
                 ),
               );

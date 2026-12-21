@@ -23,9 +23,7 @@ class ChangePasswordViewModel extends Cubit<ChangePasswordState> {
     switch (response) {
       case SuccessBaseResponse<ChangePasswordEntity>():
         emit(
-          state.copyWith(
-            changePasswordState: BaseState(data: response.data),
-          ),
+          state.copyWith(changePasswordState: BaseState(data: response.data)),
         );
       case ErrorBaseResponse<ChangePasswordEntity>():
         emit(
@@ -41,7 +39,7 @@ class ChangePasswordViewModel extends Cubit<ChangePasswordState> {
       case SubmitChangePasswordEvent():
         _submitChangePassword(
           ChangePasswordRequest(
-            oldPassword: event.currentPassword,
+            oldPassword: event.password,
             password: event.newPassword,
             rePassword: event.confirmPassword,
           ),

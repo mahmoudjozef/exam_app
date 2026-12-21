@@ -1,4 +1,5 @@
 import 'package:exam_app/config/base_responce/base_responce.dart';
+import 'package:exam_app/core/auth/token_manager.dart';
 import 'package:exam_app/features/profile/data/datasource/remote/profile_remote_datasource.dart';
 import 'package:exam_app/features/profile/data/models/dto/change_password_request.dart';
 import 'package:exam_app/features/profile/data/models/dto/edit_profile_request.dart';
@@ -14,8 +15,8 @@ import 'package:injectable/injectable.dart';
 @Injectable(as: ProfileRepo)
 class ProfileRepoImpl implements ProfileRepo {
   final ProfileRemoteDatasource profileRemoteDatasource;
-
-  ProfileRepoImpl(this.profileRemoteDatasource);
+  final TokenManager tokenManager;
+  ProfileRepoImpl(this.profileRemoteDatasource, this.tokenManager);
 
   @override
   Future<BaseResponse<ProfileEntity>> getProfileData() async {
@@ -29,7 +30,7 @@ class ProfileRepoImpl implements ProfileRepo {
   }
 
   @override
-  Future<BaseResponse<ProfileEntity>> eidtProfileData(
+  Future<BaseResponse<ProfileEntity>> editProfileData(
     EditProfileRequest request,
   ) async {
     final result = await profileRemoteDatasource.editProfileData(request);
@@ -48,6 +49,10 @@ class ProfileRepoImpl implements ProfileRepo {
     final result = await profileRemoteDatasource.changePassword(request);
     switch (result) {
       case SuccessBaseResponse<ChangePasswordResponse>():
+        final token = result.data.token;
+        if (token != null && token.isNotEmpty) {
+          tokenManager.saveCurrentToken(token);
+        }
         return SuccessBaseResponse(data: result.data.toDomain());
       case ErrorBaseResponse<ChangePasswordResponse>():
         return ErrorBaseResponse(error: result.errorMessage);
@@ -59,6 +64,7 @@ class ProfileRepoImpl implements ProfileRepo {
     final result = await profileRemoteDatasource.logout();
     switch (result) {
       case SuccessBaseResponse<LogoutResponse>():
+        tokenManager.clearCurrentToken();
         return SuccessBaseResponse(data: result.data.toDomain());
       case ErrorBaseResponse<LogoutResponse>():
         return ErrorBaseResponse(error: result.errorMessage);
