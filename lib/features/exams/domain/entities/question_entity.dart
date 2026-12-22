@@ -9,14 +9,18 @@ class QuestionEntity extends Equatable {
   final QuestionType type;
   final List<AnswerEntity> answers;
   final int examDuration;
+  final Set<String> correctKeys;
 
-  QuestionEntity({
+  const QuestionEntity({
     required this.id,
     required this.question,
     required this.type,
     required this.answers,
     this.examDuration = 10,
+    this.correctKeys = const {},
   });
+
   @override
-  List<Object?> get props => [id, question, type, answers, examDuration];
+  List<Object?> get props =>
+      [id, question, type, answers, examDuration, correctKeys];
 }

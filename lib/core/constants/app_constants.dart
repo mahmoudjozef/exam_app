@@ -94,7 +94,7 @@ class AppConstants {
   static const String home = "/home";
   static const String subjectExams = "/subject-exams";
   static const String examDetails = "/exam-details";
-
+  static const String answers = "/Answers";
 
   // Explore
   static const String surveyTitle = 'Survey';

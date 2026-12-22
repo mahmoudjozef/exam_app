@@ -9,7 +9,6 @@ class GetQuestionsUseCase {
   GetQuestionsUseCase(this._repo);
 
   Future<BaseResponse<List<QuestionEntity>>> call(String examId) {
-    _repo.getQuestionsOnExam(examId);
     return _repo.getQuestionsOnExam(examId);
   }
 }

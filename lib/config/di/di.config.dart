@@ -54,17 +54,29 @@ import '../../features/auth/presentation/cubit/signup/signup_viewmodel.dart'
 import '../../features/exams/api/api_client/exam_api_client.dart' as _i603;
 import '../../features/exams/api/datasources/exam_remote_datasource_impl.dart'
     as _i362;
+import '../../features/exams/data/datasources/local/exam_result_local_datasource.dart'
+    as _i354;
 import '../../features/exams/data/datasources/remote/exam_remote_datasource.dart'
     as _i121;
 import '../../features/exams/data/repositories/exam_repo_impl.dart' as _i52;
+import '../../features/exams/data/repositories/exam_review_repo_impl.dart'
+    as _i206;
 import '../../features/exams/domain/repositories/exam_repo.dart' as _i1026;
+import '../../features/exams/domain/repositories/exam_review_repo.dart'
+    as _i289;
 import '../../features/exams/domain/usecases/check_questions_usecase.dart'
     as _i988;
 import '../../features/exams/domain/usecases/get_all_exams_on_subject_usecase.dart'
     as _i300;
 import '../../features/exams/domain/usecases/get_all_subjects_usecase.dart'
     as _i294;
+import '../../features/exams/domain/usecases/get_exam_review_use_case.dart'
+    as _i453;
 import '../../features/exams/domain/usecases/questions_usecase.dart' as _i452;
+import '../../features/exams/domain/usecases/save_exam_review_usecase.dart'
+    as _i307;
+import '../../features/exams/presentation/cubit/exam_review/exam_review_view_model.dart'
+    as _i398;
 import '../../features/exams/presentation/cubit/get_all_exams_on_subject/get_all_exams_on_subject_cubit.dart'
     as _i57;
 import '../../features/exams/presentation/cubit/get_all_subjects/get_all_subjects_cubit.dart'
@@ -91,8 +103,23 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i205.ForgetPasswordRemoteDatasource>(
       () => _i146.DummyForgetPasswordRemoteDataSourceImpl(),
     );
+    gh.factory<_i354.ExamResultLocalDataSource>(
+      () => _i354.ExamResultLocalDataSourceImpl(),
+    );
+    gh.factory<_i289.ExamReviewRepo>(
+      () => _i206.ExamReviewRepoImpl(gh<_i354.ExamResultLocalDataSource>()),
+    );
     gh.factory<_i814.AuthLocalDatasource>(
       () => _i89.AuthLocalDatasourceImpl(gh<_i558.FlutterSecureStorage>()),
+    );
+    gh.factory<_i453.GetExamReviewUseCase>(
+      () => _i453.GetExamReviewUseCase(gh<_i289.ExamReviewRepo>()),
+    );
+    gh.factory<_i307.SaveExamReviewUseCase>(
+      () => _i307.SaveExamReviewUseCase(gh<_i289.ExamReviewRepo>()),
+    );
+    gh.factory<_i398.ExamReviewViewmodel>(
+      () => _i398.ExamReviewViewmodel(gh<_i453.GetExamReviewUseCase>()),
     );
     gh.singleton<_i361.Dio>(
       () => dioModule.dio(
@@ -127,6 +154,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i294.GetAllSubjectsUseCase>(
       () => _i294.GetAllSubjectsUseCase(gh<_i1026.ExamRepo>()),
     );
+    gh.factory<_i611.ExamViewmodel>(
+      () => _i611.ExamViewmodel(
+        gh<_i452.GetQuestionsUseCase>(),
+        gh<_i307.SaveExamReviewUseCase>(),
+      ),
+    );
     gh.factory<_i910.ScoreViewmodel>(
       () => _i910.ScoreViewmodel(gh<_i988.CheckGetQuestionsUseCase>()),
     );
@@ -134,9 +167,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i57.GetAllExamsOnSubjectCubit(
         gh<_i300.GetAllExamsOnSubjectUseCase>(),
       ),
-    );
-    gh.factory<_i611.ExamViewmodel>(
-      () => _i611.ExamViewmodel(gh<_i452.GetQuestionsUseCase>()),
     );
     gh.factory<_i267.GetAllSubjectsCubit>(
       () => _i267.GetAllSubjectsCubit(gh<_i294.GetAllSubjectsUseCase>()),
