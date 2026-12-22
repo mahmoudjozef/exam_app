@@ -66,7 +66,7 @@ class _ExamViewState extends State<ExamView> {
       child: BlocListener<ExamViewmodel, ExamState>(
         listener: (context, state) {
           if (state.scoreRequest != null) {
-            context.go(AppConstants.scorePath, extra: state.scoreRequest);
+            context.go(AppConstants.scorePath, extra: (request: state.scoreRequest!, examId: widget.examId),);
             return;
           }
           if (state.errorMessage != null) {

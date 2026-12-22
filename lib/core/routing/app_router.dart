@@ -2,6 +2,7 @@ import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/features/auth/presentation/views/ScreenTest.dart';
 import 'package:exam_app/features/auth/presentation/views/reset_password_view.dart';
 import 'package:exam_app/features/exams/data/models/dto/check_questions_request.dart';
+import 'package:exam_app/features/exams/presentation/views/exam_review_view.dart';
 import 'package:exam_app/features/exams/presentation/views/exam_view.dart';
 import 'package:exam_app/features/exams/presentation/views/score_view.dart';
 import 'package:go_router/go_router.dart';
@@ -44,7 +45,10 @@ class AppRouter {
         path: AppConstants.loginRoute,
         builder: (context, state) => LoginView(),
       ),
-      GoRoute(path: AppConstants.splashRoute, builder: (context, state) => SplashView()),
+      GoRoute(
+        path: AppConstants.splashRoute,
+        builder: (context, state) => SplashView(),
+      ),
       GoRoute(
         path: AppConstants.testScreenRoute,
         builder: (context, state) => Screentest(),
@@ -55,13 +59,14 @@ class AppRouter {
       ),
       GoRoute(
         path: AppConstants.examPath,
-        builder: (context, state) => ExamView(examId: state.extra as String,),
+        builder: (context, state) => ExamView(examId: state.extra as String),
       ),
       GoRoute(
         path: AppConstants.scorePath,
         builder: (context, state) {
-          final request = state.extra as CheckQuestionsRequest;
-          return ScoreView(request: request);
+          final args =
+          state.extra as ({CheckQuestionsRequest request, String examId});
+          return ScoreView(request: args.request, examId: args.examId);
         },
       ),
       GoRoute(
@@ -91,6 +96,11 @@ class AppRouter {
         path: AppConstants.examDetails,
         builder: (context, state) =>
             ExamDetailsView(args: state.extra as ExamDetailsArgs),
+      ),
+      GoRoute(
+        path: AppConstants.answers,
+        builder: (context, state) =>
+            ExamReviewView(examId: state.extra as String),
       ),
     ],
   );

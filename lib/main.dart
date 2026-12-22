@@ -2,11 +2,12 @@ import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'core/routing/app_router.dart';
 
-void main() {
+void main()async {
   configureDependencies();
+  await Hive.initFlutter();
   runApp(const ExamApp());
 }
 
