@@ -1,4 +1,5 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/core/animate/app_animations.dart';
 import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/core/constants/app_validation.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
@@ -23,6 +24,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
   final _passwordController = TextEditingController();
   final _newPasswordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
+  int _shakeTrigger = 0;
 
   @override
   void dispose() {
@@ -60,6 +62,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
             }
             context.pop(true);
           } else if (result.errorMessage != null) {
+            setState(() => _shakeTrigger++);
             ScaffoldMessenger.of(context)
                 .showSnackBar(SnackBar(content: Text(result.errorMessage!)));
           }
@@ -89,57 +92,71 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                   child: Column(
                     spacing: 24.h,
                     children: [
-                      TextFormField(
-                        controller: _passwordController,
-                        obscureText: true,
-                        enabled: !isLoading,
-                        decoration: InputDecoration(
-                          labelText: AppConstants.passwordLabel,
-                          hintText: AppConstants.passwordHint,
+                      AppAnimations.loginFormItem(
+                        TextFormField(
+                          controller: _passwordController,
+                          obscureText: true,
+                          enabled: !isLoading,
+                          decoration: InputDecoration(
+                            labelText: AppConstants.passwordLabel,
+                            hintText: AppConstants.passwordHint,
+                          ),
+                          validator: (value) => AppValidation.password(value),
                         ),
-                        validator: (value) => AppValidation.password(value),
+                        0,
                       ),
-                      TextFormField(
-                        controller: _newPasswordController,
-                        obscureText: true,
-                        enabled: !isLoading,
-                        decoration: InputDecoration(
-                          labelText: AppConstants.newPasswordLabel,
-                          hintText: AppConstants.newPasswordHint,
+                      AppAnimations.loginFormItem(
+                        TextFormField(
+                          controller: _newPasswordController,
+                          obscureText: true,
+                          enabled: !isLoading,
+                          decoration: InputDecoration(
+                            labelText: AppConstants.newPasswordLabel,
+                            hintText: AppConstants.newPasswordHint,
+                          ),
+                          validator: (value) => AppValidation.password(value),
                         ),
-                        validator: (value) => AppValidation.password(value),
+                        1,
                       ),
-                      TextFormField(
-                        controller: _confirmPasswordController,
-                        obscureText: true,
-                        enabled: !isLoading,
-                        decoration: InputDecoration(
-                          labelText: AppConstants.confirmPasswordLabel,
-                          hintText: AppConstants.confirmPasswordHint,
+                      AppAnimations.loginFormItem(
+                        TextFormField(
+                          controller: _confirmPasswordController,
+                          obscureText: true,
+                          enabled: !isLoading,
+                          decoration: InputDecoration(
+                            labelText: AppConstants.confirmPasswordLabel,
+                            hintText: AppConstants.confirmPasswordHint,
+                          ),
+                          validator: (value) => AppValidation.rePassword(
+                            value,
+                            _newPasswordController.text,
+                          ),
                         ),
-                        validator: (value) => AppValidation.rePassword(
-                          value,
-                          _newPasswordController.text,
-                        ),
+                        2,
                       ),
                       SizedBox(height: 8.h),
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed: isLoading
-                              ? null
-                              : () => _onUpdatePressed(context),
-                          child: isLoading
-                              ? SizedBox(
-                                  width: 20.r,
-                                  height: 20.r,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: AppColors.white,
-                                  ),
-                                )
-                              : Text(AppConstants.updateButton),
+                      AppAnimations.loginFormItem(
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: isLoading
+                                ? null
+                                : () => _onUpdatePressed(context),
+                            child: AppAnimations.submitSwitcher(
+                              isLoading: isLoading,
+                              loadingWidget: SizedBox(
+                                width: 20.r,
+                                height: 20.r,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: AppColors.white,
+                                ),
+                              ),
+                              child: Text(AppConstants.updateButton),
+                            ),
+                          ),
                         ),
+                        3,
                       ),
                     ],
                   ),

@@ -1,3 +1,4 @@
+import 'package:exam_app/core/animate/app_animations.dart';
 import 'package:exam_app/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -57,44 +58,57 @@ class _ResetPasswordViewBodyState extends State<ResetPasswordViewBody> {
             child: Column(
               children: [
                 SizedBox(height: 32.h),
-                const AuthHeader(
-                  title: AppConstants.resetPasswordTitle,
-                  subtitle: AppConstants.resetPasswordSubtitle,
-                  subtitleMaxWidth: 320,
-                ),
-                SizedBox(height: 24.h),
-                CustomTextField(
-                  controller: _passwordController,
-                  label: AppConstants.newPasswordLabel,
-                  hint: AppConstants.passwordHint,
-                  obscureText: true,
-                  keyboardType: TextInputType.visiblePassword,
-                  validator: AppValidation.passwordValidation,
-                ),
-                SizedBox(height: 24.h),
-                CustomTextField(
-                  controller: _confirmPasswordController,
-                  label: AppConstants.confirmPassword,
-                  hint: AppConstants.confirmPassword,
-                  obscureText: true,
-                  keyboardType: TextInputType.visiblePassword,
-                  validator: (value) => AppValidation.confirmPasswordValidation(
-                    value,
-                    _passwordController.text,
+                AppAnimations.animateItem(
+                  const AuthHeader(
+                    title: AppConstants.resetPasswordTitle,
+                    subtitle: AppConstants.resetPasswordSubtitle,
+                    subtitleMaxWidth: 320,
                   ),
+                  0,
+                ),
+                SizedBox(height: 24.h),
+                AppAnimations.animateItem(
+                  CustomTextField(
+                    controller: _passwordController,
+                    label: AppConstants.newPasswordLabel,
+                    hint: AppConstants.passwordHint,
+                    obscureText: true,
+                    keyboardType: TextInputType.visiblePassword,
+                    validator: AppValidation.passwordValidation,
+                  ),
+                  1,
+                ),
+                SizedBox(height: 24.h),
+                AppAnimations.animateItem(
+                  CustomTextField(
+                    controller: _confirmPasswordController,
+                    label: AppConstants.confirmPassword,
+                    hint: AppConstants.confirmPassword,
+                    obscureText: true,
+                    keyboardType: TextInputType.visiblePassword,
+                    validator: (value) => AppValidation.confirmPasswordValidation(
+                      value,
+                      _passwordController.text,
+                    ),
+                  ),
+                  2,
                 ),
                 SizedBox(height: 48.h),
-                BlocBuilder<ResetPasswordCubit, ResetPasswordState>(
-                  buildWhen: (previous, current) =>
-                      previous.resetPassword.isLoading !=
-                      current.resetPassword.isLoading,
-                  builder: (context, state) {
-                    return CustomButton(
-                      text: AppConstants.continueButton,
-                      isLoading: state.resetPassword.isLoading,
-                      onPressed: () => _onContinue(context),
-                    );
-                  },
+                AppAnimations.animateItem(
+                  BlocBuilder<ResetPasswordCubit, ResetPasswordState>(
+                    buildWhen: (previous, current) =>
+                        previous.resetPassword.isLoading !=
+                        current.resetPassword.isLoading,
+                    builder: (context, state) {
+                      return CustomButton(
+                        text: AppConstants.continueButton,
+                        isLoading: state.resetPassword.isLoading,
+                        onPressed: () => _onContinue(context),
+                      );
+                    },
+                  ),
+                  3,
+                  withScale: true,
                 ),
               ],
             ),

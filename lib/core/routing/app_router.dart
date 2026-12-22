@@ -1,6 +1,7 @@
 import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/features/auth/presentation/views/ScreenTest.dart';
 import 'package:exam_app/features/auth/presentation/views/reset_password_view.dart';
+import 'package:exam_app/features/exams/data/models/dto/check_questions_request.dart';
 import 'package:exam_app/features/exams/presentation/views/exam_view.dart';
 import 'package:exam_app/features/exams/presentation/views/score_view.dart';
 import 'package:exam_app/features/profile/domain/entities/profile_entity.dart';
@@ -21,13 +22,7 @@ import '../../features/home/presentation/views/home_layout_view.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: AppConstants.splashRoute,
-    redirect: (context, state) {
-      if (state.matchedLocation == '/') {
-        return AppConstants.splashRoute;
-      }
-      return null;
-    },
+    initialLocation: AppConstants.loginRoute,
     routes: [
       GoRoute(
         path: AppConstants.forgetPasswordPath,
@@ -37,14 +32,17 @@ class AppRouter {
         path: AppConstants.emailVerificationPath,
         builder: (context, state) {
           final email = state.extra as String;
+
           return OtpVerificationView(email: email);
         },
       ),
+
       GoRoute(
         path: AppConstants.resetPasswordPath,
         builder: (context, state) =>
             ResetPasswordView(email: state.extra as String),
       ),
+
       GoRoute(
         path: AppConstants.loginRoute,
         builder: (context, state) => LoginView(),
@@ -68,18 +66,20 @@ class AppRouter {
       GoRoute(
         path: AppConstants.scorePath,
         builder: (context, state) {
-          final args = state.extra as ScoreArgs;
-          return ScoreView(request: args.request, examId: args.examId);
+          final request = state.extra as CheckQuestionsRequest;
+          return ScoreView(request: request);
         },
       ),
       GoRoute(
         path: AppConstants.screentest,
         builder: (context, state) => Screentest(),
       ),
+
       GoRoute(
         path: AppConstants.home,
         builder: (context, state) => const HomeLayoutView(),
       ),
+
       GoRoute(
         path: AppConstants.subjectExams,
         builder: (context, state) {
@@ -92,6 +92,7 @@ class AppRouter {
           );
         },
       ),
+
       GoRoute(
         path: AppConstants.examDetails,
         builder: (context, state) =>
