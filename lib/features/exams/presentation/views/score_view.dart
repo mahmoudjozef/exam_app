@@ -11,10 +11,18 @@ import 'package:exam_app/features/exams/presentation/widgets/score_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+
+class ScoreArgs {
+  CheckQuestionsRequest request;
+  final String examId;
+  ScoreArgs({required this.request, required this.examId});
+}
 
 class ScoreView extends StatelessWidget {
-  const ScoreView({super.key, required this.request});
+  const ScoreView({super.key, required this.request, required this.examId});
   final CheckQuestionsRequest request;
+  final String examId;
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ScoreViewmodel>(
@@ -73,7 +81,9 @@ class ScoreView extends StatelessWidget {
               CustomButton(text: AppConstants.showresults, onPressed: () {}),
               CustomButton(
                 text: AppConstants.startAgain,
-                onPressed: () {},
+                onPressed: () {
+                  context.go(AppConstants.examPath, extra: examId);
+                },
                 isOutlined: true,
               ),
             ],

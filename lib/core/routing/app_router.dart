@@ -64,13 +64,6 @@ class AppRouter {
         builder: (context, state) => ExamView(examId: state.extra as String),
       ),
       GoRoute(
-        path: AppConstants.scorePath,
-        builder: (context, state) {
-          final request = state.extra as CheckQuestionsRequest;
-          return ScoreView(request: request);
-        },
-      ),
-      GoRoute(
         path: AppConstants.screentest,
         builder: (context, state) => Screentest(),
       ),
@@ -108,6 +101,14 @@ class AppRouter {
       GoRoute(
         path: AppConstants.changePasswordPath,
         builder: (context, state) => const ChangePasswordView(),
+      ),
+
+      GoRoute(
+        path: AppConstants.examPath,
+        builder: (context, state) {
+          final args = state.extra as ScoreArgs;
+          return ScoreView(request: args.request, examId: args.examId);
+        },
       ),
     ],
   );
