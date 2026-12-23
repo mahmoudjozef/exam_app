@@ -10,6 +10,7 @@ class AppColors {
   // Background Colors
   static const Color offWhite = Color(0xFFF9F9F9);
   static const Color softBlue = Color(0xFFDFE7F7);
+    static const Color avatarBackground = Color(0xFF5D6BB2);
   static const Color lightBlue = Color(0xFFCCD7EB);
   static const Color white = Colors.white;
   static const Color beigeColor = Color(0xFFC9B48A);

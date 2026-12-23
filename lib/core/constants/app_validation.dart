@@ -2,6 +2,7 @@ import 'package:exam_app/core/constants/validation_constants.dart';
 
 class AppValidation {
   AppValidation._();
+
   static String? userName(String? v) {
     if (v == null || v.trim().isEmpty) {
       return ValidationConstants.usernameEmpty;
@@ -47,6 +48,8 @@ class AppValidation {
     }
     return null;
   }
+
+
 
   static String? rePassword(String? v, String passCtrl) {
     if (v == null || v.isEmpty) {
