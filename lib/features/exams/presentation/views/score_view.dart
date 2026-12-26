@@ -75,7 +75,7 @@ class ScoreView extends StatelessWidget {
               SizedBox(height: 40.h),
               CustomButton(
                 text: AppConstants.showresults,
-                onPressed: () => context.push(AppConstants.answers, extra: examId),
+                onPressed: () => context.push(AppConstants.answersPath, extra: examId),
               ),
               CustomButton(
                 text: AppConstants.startAgain,

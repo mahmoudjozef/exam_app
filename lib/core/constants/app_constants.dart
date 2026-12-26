@@ -33,6 +33,7 @@ class AppConstants {
   static const String passwordLabel = 'Password';
   static const String confirmPasswordLabel = 'Confirm password';
   static const String phoneLabel = 'Phone number';
+  static const String answers = 'Answers';
 
   // Hints (اللي جوه الحقل)
   static const String usernameHint = 'Enter your user name';
@@ -45,6 +46,7 @@ class AppConstants {
 
   // Messages
   static const String signupSuccess = 'Account created successfully';
+  static const String noResultsMessage = "No results found";
 
 
   // Common
@@ -94,7 +96,7 @@ class AppConstants {
   static const String home = "/home";
   static const String subjectExams = "/subject-exams";
   static const String examDetails = "/exam-details";
-  static const String answers = "/Answers";
+  static const String answersPath = "/Answers";
 
   // Explore
   static const String surveyTitle = 'Survey';
@@ -123,4 +125,13 @@ class AppConstants {
   static const String startButton = 'Start';
   static const String instructionsPlaceholder =
       'Lorem ipsum dolor sit amet consectetur.';
+  
+  //Hive
+  static const String examResultsBox = 'exam_results';
+  static const int answerLocalModelTypeId = 1;
+  static const int questionResultModelTypeId = 2;
+  static const String saveExamReviewError =
+      'We could not save your answers on this device.';
+  static const String loadExamReviewError =
+      'We could not load your answers. Please try again.';
 }

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:exam_app/config/base_responce/base_responce.dart';
 import 'package:exam_app/features/exams/data/datasources/remote/exam_remote_datasource.dart';
 import 'package:exam_app/features/exams/data/models/dto/check_questions_request.dart';
@@ -11,11 +13,16 @@ import 'package:exam_app/features/exams/data/models/responses/get_all_exams_on_s
 import 'package:exam_app/features/exams/domain/entities/exam_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/subject_entity.dart';
 
+import '../../../../core/constants/app_constants.dart';
+import '../../domain/entities/question_result_entity.dart';
+import '../datasources/local/exam_result_local_datasource.dart';
+import '../models/local/question_result_local_model.dart';
 import '../models/responses/subjects_model.dart';
 @Injectable(as: ExamRepo)
 class ExamRepoImpl implements ExamRepo {
   final ExamRemoteDatasource examRemoteDatasource;
-  ExamRepoImpl(this.examRemoteDatasource);
+  final ExamResultLocalDataSource _localDataSource;
+  ExamRepoImpl(this.examRemoteDatasource , this._localDataSource);
 
   @override
   Future<BaseResponse<List<QuestionEntity>>> getQuestionsOnExam(
@@ -74,6 +81,42 @@ class ExamRepoImpl implements ExamRepo {
         return SuccessBaseResponse(data: examsOnSubject);
       case ErrorBaseResponse<GetAllExamsOnSubjectResponseModel>():
         return ErrorBaseResponse.fromErrorMessage(result.errorMessage);
+    }
+  }
+
+
+  @override
+  Future<BaseResponse<bool>> saveResult(
+      String examId,
+      List<QuestionResultEntity> results,
+      ) async {
+    try {
+      await _localDataSource.saveResult(
+        examId,
+        results.map(QuestionResultLocalModel.fromEntity).toList(),
+      );
+      return SuccessBaseResponse(data: true);
+    } catch (e, stackTrace) {
+      return ErrorBaseResponse.fromErrorMessage(
+        AppConstants.saveExamReviewError,
+      );
+    }
+  }
+
+  @override
+  Future<BaseResponse<List<QuestionResultEntity>>> getResult(
+      String examId,
+      ) async {
+    try {
+      final models = await _localDataSource.getResult(examId);
+      return SuccessBaseResponse(
+        data: models.map((m) => m.toDomain()).toList(),
+      );
+    } catch (e, stackTrace) {
+      log('Failed to load exam review', error: e, stackTrace: stackTrace);
+      return ErrorBaseResponse.fromErrorMessage(
+        AppConstants.loadExamReviewError,
+      );
     }
   }
 }

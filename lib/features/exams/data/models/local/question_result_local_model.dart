@@ -4,10 +4,10 @@ import 'package:exam_app/features/exams/domain/entities/question_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/question_result_entity.dart';
 import 'package:hive_ce/hive.dart';
 
-part 'question_result_model.g.dart';
+part 'question_result_local_model.g.dart';
 
 @HiveType(typeId: AppConstants.questionResultModelTypeId)
-class QuestionResultModel {
+class QuestionResultLocalModel {
   @HiveField(0)
   final String id;
   @HiveField(1)
@@ -21,7 +21,7 @@ class QuestionResultModel {
   @HiveField(5)
   final List<String> selectedKeys;
 
-  QuestionResultModel({
+  QuestionResultLocalModel({
     required this.id,
     required this.question,
     required this.isMultiple,
@@ -30,8 +30,8 @@ class QuestionResultModel {
     required this.selectedKeys,
   });
 
-  factory QuestionResultModel.fromEntity(QuestionResultEntity entity) =>
-      QuestionResultModel(
+  factory QuestionResultLocalModel.fromEntity(QuestionResultEntity entity) =>
+      QuestionResultLocalModel(
         id: entity.question.id,
         question: entity.question.question,
         isMultiple: entity.question.type == QuestionType.multipleChoice,

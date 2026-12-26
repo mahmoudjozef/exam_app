@@ -98,7 +98,7 @@ class AppRouter {
             ExamDetailsView(args: state.extra as ExamDetailsArgs),
       ),
       GoRoute(
-        path: AppConstants.answers,
+        path: AppConstants.answersPath,
         builder: (context, state) =>
             ExamReviewView(examId: state.extra as String),
       ),

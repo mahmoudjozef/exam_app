@@ -1,3 +1,4 @@
+import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/features/exams/presentation/cubit/exam_review/exam_review_state.dart';
 import 'package:exam_app/features/exams/presentation/widgets/question_result_card.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ class ExamReviewViewBody extends StatelessWidget {
         }
         final results = state.reviewState.data ?? [];
         if (results.isEmpty) {
-          return const Center(child: Text('No results found'));
+          return  Center(child: Text(AppConstants.noResultsMessage));
         }
         return ListView.separated(
           padding: EdgeInsets.all(20.r),
