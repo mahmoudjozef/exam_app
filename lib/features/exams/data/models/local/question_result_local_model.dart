@@ -1,17 +1,24 @@
-import 'package:exam_app/features/exams/data/models/dto/answer_model.dart';
+import 'package:exam_app/core/constants/app_constants.dart';
+import 'package:exam_app/features/exams/data/models/local/answer_local_model.dart';
 import 'package:exam_app/features/exams/domain/entities/question_entity.dart';
 import 'package:exam_app/features/exams/domain/entities/question_result_entity.dart';
-import 'package:json_annotation/json_annotation.dart';
+import 'package:hive_ce/hive.dart';
 
 part 'question_result_model.g.dart';
 
-@JsonSerializable(explicitToJson: true)
+@HiveType(typeId: AppConstants.questionResultModelTypeId)
 class QuestionResultModel {
+  @HiveField(0)
   final String id;
+  @HiveField(1)
   final String question;
+  @HiveField(2)
   final bool isMultiple;
-  final List<AnswerModel> answers;
+  @HiveField(3)
+  final List<AnswerLocalModel> answers;
+  @HiveField(4)
   final List<String> correctKeys;
+  @HiveField(5)
   final List<String> selectedKeys;
 
   QuestionResultModel({
@@ -28,16 +35,11 @@ class QuestionResultModel {
         id: entity.question.id,
         question: entity.question.question,
         isMultiple: entity.question.type == QuestionType.multipleChoice,
-        answers: entity.question.answers
-            .map((a) => AnswerModel(key: a.key, answer: a.answer))
-            .toList(),
+        answers:
+        entity.question.answers.map(AnswerLocalModel.fromEntity).toList(),
         correctKeys: entity.question.correctKeys.toList(),
         selectedKeys: entity.selectedKeys.toList(),
       );
-
-  factory QuestionResultModel.fromJson(Map<String, dynamic> json) =>
-      _$QuestionResultModelFromJson(json);
-  Map<String, dynamic> toJson() => _$QuestionResultModelToJson(this);
 
   QuestionResultEntity toDomain() => QuestionResultEntity(
     question: QuestionEntity(
