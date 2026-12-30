@@ -8,9 +8,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'core/routing/app_router.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'hive/hive_registrar.g.dart';
 
-void main() {
-  configureDependencies();
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+  Hive.registerAdapters();
+  await configureDependencies();
   if (isDemoMode)
     registerDemoDependencies(); // only with --dart-define=DEMO=true
   runApp(const ExamApp());

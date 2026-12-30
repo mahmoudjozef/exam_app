@@ -98,8 +98,8 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                           obscureText: true,
                           enabled: !isLoading,
                           decoration: InputDecoration(
-                            labelText: AppConstants.passwordLabel,
-                            hintText: AppConstants.passwordHint,
+                            labelText: AppConstants.currentPasswordLabel,
+                            hintText: AppConstants.currentPasswordHint,
                           ),
                           validator: (value) => AppValidation.password(value),
                         ),

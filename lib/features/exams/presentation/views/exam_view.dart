@@ -1,3 +1,5 @@
+import 'exam_details_args.dart';
+
 import 'dart:developer';
 
 import 'package:exam_app/config/di/di.dart';
@@ -9,7 +11,6 @@ import 'package:exam_app/features/exams/presentation/widgets/back_and_next_butto
 import 'package:exam_app/features/exams/presentation/widgets/exam_question_content.dart';
 import 'package:exam_app/features/exams/presentation/widgets/exam_question_progress.dart';
 import 'package:exam_app/features/exams/presentation/widgets/exam_timer.dart';
-import 'package:exam_app/features/exams/presentation/views/score_view.dart';
 import 'package:exam_app/features/exams/presentation/widgets/time_out_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,8 +18,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class ExamView extends StatefulWidget {
-  const ExamView({super.key, required this.examId});
+  const ExamView({super.key, required this.examId, this.details});
   final String examId;
+  final ExamDetailsArgs? details;
 
   @override
   State<ExamView> createState() => _ExamViewState();
@@ -69,9 +71,14 @@ class _ExamViewState extends State<ExamView> {
           if (state.scoreRequest != null) {
             context.go(
               AppConstants.scorePath,
-              extra: ScoreArgs(
+              extra: (
                 request: state.scoreRequest!,
                 examId: widget.examId,
+                details: widget.details,
+                elapsedSeconds:
+                    (state.scoreRequest!.time * 60 - state.remainingSeconds)
+                        .clamp(0, state.scoreRequest!.time * 60)
+                        .toInt(),
               ),
             );
             return;
@@ -95,6 +102,10 @@ class _ExamViewState extends State<ExamView> {
 
         child: Scaffold(
           appBar: AppBar(
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back),
+              onPressed: () => context.pop(),
+            ),
             title: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
