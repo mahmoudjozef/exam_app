@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:exam_app/config/base_responce/base_responce.dart';
 import 'package:exam_app/features/exams/data/datasources/remote/exam_remote_datasource.dart';
 import 'package:exam_app/features/exams/data/models/dto/check_questions_request.dart';
@@ -112,8 +110,7 @@ class ExamRepoImpl implements ExamRepo {
       return SuccessBaseResponse(
         data: models.map((m) => m.toDomain()).toList(),
       );
-    } catch (e, stackTrace) {
-      log('Failed to load exam review', error: e, stackTrace: stackTrace);
+    } catch (_) {
       return ErrorBaseResponse.fromErrorMessage(
         AppConstants.loadExamReviewError,
       );
