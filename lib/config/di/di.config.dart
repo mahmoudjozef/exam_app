@@ -57,6 +57,8 @@ import '../../features/exams/api/datasources/exam_remote_datasource_impl.dart'
     as _i362;
 import '../../features/exams/data/datasources/local/exam_result_local_datasource.dart'
     as _i354;
+import '../../features/exams/data/datasources/local/exam_result_local_datasource_impl.dart'
+    as _i355;
 import '../../features/exams/data/datasources/remote/exam_remote_datasource.dart'
     as _i121;
 import '../../features/exams/data/repositories/exam_repo_impl.dart' as _i52;
@@ -107,7 +109,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i146.DummyForgetPasswordRemoteDataSourceImpl(),
     );
     gh.factory<_i354.ExamResultLocalDataSource>(
-      () => _i354.ExamResultLocalDataSourceImpl(gh<_i919.Box<dynamic>>()),
+      () => _i355.ExamResultLocalDataSourceImpl(gh<_i919.Box<dynamic>>()),
     );
     gh.factory<_i814.AuthLocalDatasource>(
       () => _i89.AuthLocalDatasourceImpl(gh<_i558.FlutterSecureStorage>()),
