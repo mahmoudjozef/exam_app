@@ -78,7 +78,6 @@ class AppConstants {
 
   // Reset password
   static const String resetPasswordTitle = 'Reset password';
-  static const String resetPasswordTitle = 'Reset password';
   static const String resetPasswordSubtitle =
       'Password must not be empty and must contain 6 characters with upper case letter and one number at least';
   static const String newPasswordLabel = 'New password';
