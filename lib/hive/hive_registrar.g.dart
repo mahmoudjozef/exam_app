@@ -3,8 +3,7 @@
 // Check in to version control
 
 import 'package:hive_ce/hive_ce.dart';
-import 'package:exam_app/features/exams/data/models/local/answer_local_model.dart';
-import 'package:exam_app/features/exams/data/models/local/question_result_local_model.dart';
+import 'package:exam_app/hive/hive_adapters.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {

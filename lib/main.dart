@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'core/routing/app_router.dart';
-import 'hive_registrar.g.dart';
+import 'hive/hive_registrar.g.dart';
 
 Future<void> main() async {
   await Hive.initFlutter();
