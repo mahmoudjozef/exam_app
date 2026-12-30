@@ -59,13 +59,22 @@ class AppRouter {
       ),
       GoRoute(
         path: AppConstants.examPath,
-        builder: (context, state) => ExamView(examId: state.extra as String),
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is ExamDetailsArgs) {
+            return ExamView(examId: extra.examId, details: extra);
+          }
+          return ExamView(examId: extra as String);
+        },
       ),
       GoRoute(
         path: AppConstants.scorePath,
         builder: (context, state) {
-          final args =
-          state.extra as ({CheckQuestionsRequest request, String examId});
+          final extra = state.extra;
+          if (extra is ({CheckQuestionsRequest request, String examId, ExamDetailsArgs? details})) {
+            return ScoreView(request: extra.request, examId: extra.examId, details: extra.details);
+          }
+          final args = extra as ({CheckQuestionsRequest request, String examId});
           return ScoreView(request: args.request, examId: args.examId);
         },
       ),

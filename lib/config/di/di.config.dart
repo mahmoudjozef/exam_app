@@ -193,7 +193,10 @@ extension GetItInjectableX on _i174.GetIt {
       ),
     );
     gh.factory<_i910.ScoreViewmodel>(
-      () => _i910.ScoreViewmodel(gh<_i988.CheckGetQuestionsUseCase>()),
+      () => _i910.ScoreViewmodel(
+        gh<_i988.CheckGetQuestionsUseCase>(),
+        gh<_i357.SaveExamHistoryUseCase>(),
+      ),
     );
     gh.factory<_i57.GetAllExamsOnSubjectCubit>(
       () => _i57.GetAllExamsOnSubjectCubit(

@@ -1,3 +1,4 @@
+import 'exam_details_args.dart';
 import 'package:exam_app/config/di/di.dart';
 import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
@@ -14,15 +15,16 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class ScoreView extends StatelessWidget {
-  const ScoreView({super.key, required this.request, required this.examId});
+  const ScoreView({super.key, required this.request, required this.examId, this.details});
 
   final CheckQuestionsRequest request;
   final String examId;
+  final ExamDetailsArgs? details;
   @override
   Widget build(BuildContext context) {
     return BlocProvider<ScoreViewmodel>(
       create: (context) =>
-          getIt<ScoreViewmodel>()..onEvent(CheckQuestionsEvent(request)),
+          getIt<ScoreViewmodel>()..onEvent(CheckQuestionsEvent(request, details: details)),
       child: Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: true,
@@ -34,7 +36,11 @@ class ScoreView extends StatelessWidget {
           child: Column(
             spacing: 24,
             children: [
-              BlocBuilder<ScoreViewmodel, ScoreState>(
+              BlocConsumer<ScoreViewmodel, ScoreState>(
+                listenWhen: (previous, current) => current.historyErrorMessage != null && previous.historyErrorMessage != current.historyErrorMessage,
+                listener: (context, state) {
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.historyErrorMessage!)));
+                },
                 builder: (context, state) {
                   if (state.resultState.isLoading) {
                     return const Center(child: CircularProgressIndicator());
@@ -80,7 +86,7 @@ class ScoreView extends StatelessWidget {
               CustomButton(
                 text: AppConstants.startAgain,
                 onPressed: () {
-                  context.go(AppConstants.examPath, extra: examId);
+                  context.go(AppConstants.examPath, extra: details ?? examId);
                 },
                 isOutlined: true,
               ),

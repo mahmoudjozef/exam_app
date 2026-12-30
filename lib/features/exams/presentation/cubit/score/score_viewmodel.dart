@@ -1,3 +1,6 @@
+import 'package:exam_app/features/exams/domain/entities/exam_history_entity.dart';
+import 'package:exam_app/features/exams/domain/usecases/save_exam_history_usecase.dart';
+import '../../views/exam_details_args.dart';
 import 'package:exam_app/config/base_responce/base_responce.dart';
 import 'package:exam_app/config/base_state/base_state.dart';
 import 'package:exam_app/features/exams/data/models/dto/check_questions_request.dart';
@@ -11,10 +14,11 @@ import 'package:injectable/injectable.dart';
 @injectable
 class ScoreViewmodel extends Cubit<ScoreState> {
   final CheckGetQuestionsUseCase _checkGetQuestionsUseCase;
-  ScoreViewmodel(this._checkGetQuestionsUseCase) : super(ScoreState());
+  final SaveExamHistoryUseCase _saveExamHistoryUseCase;
+  ScoreViewmodel(this._checkGetQuestionsUseCase, this._saveExamHistoryUseCase) : super(ScoreState());
 
-  Future<void> _checkQustionResult(CheckQuestionsRequest request) async {
-    emit(state.copyWith(resultState: BaseState(isLoading: true)));
+  Future<void> _checkQustionResult(CheckQuestionsRequest request, ExamDetailsArgs? details) async {
+    emit(const ScoreState(resultState: BaseState(isLoading: true)));
     final BaseResponse<ExamResultEntity> response =
         await _checkGetQuestionsUseCase(request);
 
@@ -23,6 +27,21 @@ class ScoreViewmodel extends Cubit<ScoreState> {
     switch (response) {
       case SuccessBaseResponse<ExamResultEntity>():
         emit(state.copyWith(resultState: BaseState(data: response.data)));
+        if (details != null) {
+          final history = ExamHistoryEntity(
+            examId: details.examId,
+            examTitle: details.examTitle,
+            subjectTitle: details.subjectTitle,
+            completedAt: DateTime.now(),
+            questionsCount: request.answers.length,
+            correct: response.data.correct,
+            wrong: response.data.wrong,
+          );
+          final saveResult = await _saveExamHistoryUseCase(history);
+          if (!isClosed && saveResult is ErrorBaseResponse<bool>) {
+            emit(state.copyWith(historyErrorMessage: saveResult.errorMessage));
+          }
+        }
       case ErrorBaseResponse<ExamResultEntity>():
         emit(
           state.copyWith(
@@ -35,7 +54,7 @@ class ScoreViewmodel extends Cubit<ScoreState> {
   void onEvent(ScoreEvent event) {
     switch (event) {
       case CheckQuestionsEvent():
-        _checkQustionResult(event.request);
+        _checkQustionResult(event.request, event.details);
     }
   }
 }
