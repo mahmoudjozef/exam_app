@@ -19,7 +19,10 @@ class SubjectExamsView extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar(title: subjectExamsArgs.title),
       body: SafeArea(
-        child: SubjectExamsViewBody(subjectId: subjectExamsArgs.subjectId),
+        child: SubjectExamsViewBody(
+          subjectId: subjectExamsArgs.subjectId,
+          subjectTitle: subjectExamsArgs.title,
+        ),
       ),
     );
   }

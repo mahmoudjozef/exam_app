@@ -13,9 +13,10 @@ import '../views/exam_details_args.dart';
 import 'exam_card.dart';
 
 class ExamsList extends StatelessWidget {
-  const ExamsList({super.key, required this.subjectId});
+  const ExamsList({super.key, required this.subjectId, required this.subjectTitle});
 
   final String subjectId;
+  final String subjectTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -54,7 +55,7 @@ class ExamsList extends StatelessWidget {
               onTap: () => context.push(
                 AppConstants.examDetails,
                 extra: ExamDetailsArgs(
-                  subjectTitle: exam.title,
+                  subjectTitle: subjectTitle,
                   examTitle: exam.title,
                   questionsCount: exam.numberOfQuestions,
                   durationInMinutes: exam.duration,
