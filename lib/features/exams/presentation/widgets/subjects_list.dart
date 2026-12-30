@@ -3,6 +3,7 @@ import 'package:exam_app/features/exams/presentation/cubit/get_all_subjects/get_
 import 'package:exam_app/features/exams/presentation/cubit/get_all_subjects/get_all_subjects_events.dart';
 import 'package:exam_app/features/exams/presentation/cubit/get_all_subjects/get_all_subjects_state.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -34,8 +35,9 @@ class SubjectsList extends StatelessWidget {
         if (result.errorMessage != null) {
           return _ErrorView(
             message: result.errorMessage!,
-            onRetry: () =>
-                context.read<GetAllSubjectsCubit>().addEvent(GetAllSubjectsEvent()),
+            onRetry: () => context.read<GetAllSubjectsCubit>().addEvent(
+              GetAllSubjectsEvent(),
+            ),
           );
         }
 
@@ -61,26 +63,44 @@ class SubjectsList extends StatelessWidget {
           itemBuilder: (_, index) {
             final subject = subjects[index];
             return SubjectCard(
-              onTap: () => context.push(AppConstants.subjectExams,   extra: SubjectExamsArgs(title: subject.title, subjectId: subject.id),),
-              child: SizedBox(
-                height: 80.h,
-                child: Row(
-                  children: [
-                    Image.network(subject.image ?? AppAssets.subjectExamImage, width: 48.w, height: 48.h),
-                    // Icon(Icons.menu_book_rounded, size: 40.sp),
-                    SizedBox(width: 16.w),
-                    Expanded(
-                      child: Text(
-                        subject.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTextStyles.regular16Black,
-                      ),
+                  onTap: () => context.push(
+                    AppConstants.subjectExams,
+                    extra: SubjectExamsArgs(
+                      title: subject.title,
+                      subjectId: subject.id,
                     ),
-                  ],
-                ),
-              ),
-            );
+                  ),
+                  child: SizedBox(
+                    height: 80.h,
+                    child: Row(
+                      children: [
+                        Image.network(
+                          subject.image ?? AppAssets.subjectExamImage,
+                          width: 48.w,
+                          height: 48.h,
+                        ),
+                        // Icon(Icons.menu_book_rounded, size: 40.sp),
+                        SizedBox(width: 16.w),
+                        Expanded(
+                          child: Text(
+                            subject.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.regular16Black,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                )
+                .animate(delay: (index.clamp(0, 7) * 70).ms)
+                .fadeIn(duration: 320.ms, curve: Curves.easeOut)
+                .slideY(
+                  begin: 0.35,
+                  end: 0,
+                  duration: 320.ms,
+                  curve: Curves.easeOutCubic,
+                );
           },
         );
       },

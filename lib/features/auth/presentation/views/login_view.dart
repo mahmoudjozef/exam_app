@@ -1,4 +1,5 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/core/animate/app_animations.dart';
 import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/core/constants/app_validation.dart';
 import 'package:exam_app/core/theme/app_text_styles.dart';
@@ -57,83 +58,98 @@ class _LoginViewState extends State<LoginView> {
                   spacing: 15,
                   children: [
                     //email
-                    TextFormField(
-                      controller: _emailCtrl,
-                      validator: (value) {
-                        return AppValidation.email(value);
-                      },
-                      decoration: InputDecoration(
-                        labelText: AppConstants.emailLabel,
-                        hintText: AppConstants.emailHint,
+                    AppAnimations.loginFormItem(
+                      TextFormField(
+                        controller: _emailCtrl,
+                        validator: (value) {
+                          return AppValidation.email(value);
+                        },
+                        decoration: InputDecoration(
+                          labelText: AppConstants.emailLabel,
+                          hintText: AppConstants.emailHint,
+                        ),
                       ),
+                      0,
                     ),
                     //pass
-                    TextFormField(
-                      controller: _passwordCtrl,
-                      validator: (value) {
-                        return AppValidation.password(value);
-                      },
-                      obscureText: true,
-                      decoration: InputDecoration(
-                        labelText: AppConstants.passwordLabel,
-                        hintText: AppConstants.passwordHint,
-                      ),
-                    ),
-                    ValueListenableBuilder<bool>(
-                      valueListenable: _rememberMe,
-                      builder: (context, value, child) => RememberMeWidget(
-                        userOnPressed: value,
-                        onChanged: (newValue) => _rememberMe.value = newValue,
-                      ),
-                    ),
-                    SizedBox(
-                      width: 343,
-                      child: BlocBuilder<LoginViewmodel, LoginState>(
-                        buildWhen: (previous, current) =>
-                            previous.loginStete.isLoading !=
-                            current.loginStete.isLoading,
-                        builder: (context, state) {
-                          final isLoding = state.loginStete.isLoading;
-                          return ElevatedButton(
-                            onPressed: isLoding
-                                ? null
-                                : () {
-                                    if (_formKey.currentState!.validate()) {
-                                      context
-                                          .read<LoginViewmodel>()
-                                          .loginOnEvent(
-                                            LoginOnPressedEvent(
-                                              email: _emailCtrl.text,
-                                              password: _passwordCtrl.text,
-                                              rememberMe: _rememberMe.value,
-                                            ),
-                                          );
-                                    }
-                                  },
-                            child: isLoding
-                                ? const Center(
-                                    child: CircularProgressIndicator(),
-                                  )
-                                : Text(AppConstants.login),
-                          );
+                    AppAnimations.loginFormItem(
+                      TextFormField(
+                        controller: _passwordCtrl,
+                        validator: (value) {
+                          return AppValidation.password(value);
                         },
+                        obscureText: true,
+                        decoration: InputDecoration(
+                          labelText: AppConstants.passwordLabel,
+                          hintText: AppConstants.passwordHint,
+                        ),
                       ),
+                      1,
                     ),
-                    Text.rich(
-                      TextSpan(
-                        text: AppConstants.dontHaveAnAccount,
-                        style: AppTextStyles.regular16Black,
-                        children: [
-                          TextSpan(
-                            text: AppConstants.signUpTitle,
-                            style: AppTextStyles.medium16PrimaryUnderline,
-                            recognizer: TapGestureRecognizer()
-                              ..onTap = () {
-                                context.go(AppConstants.signUpRoute);
-                              },
-                          ),
-                        ],
+                    AppAnimations.loginFormItem(
+                      ValueListenableBuilder<bool>(
+                        valueListenable: _rememberMe,
+                        builder: (context, value, child) => RememberMeWidget(
+                          userOnPressed: value,
+                          onChanged: (newValue) => _rememberMe.value = newValue,
+                        ),
                       ),
+                      2,
+                    ),
+                    AppAnimations.loginFormItem(
+                      SizedBox(
+                        width: 343,
+                        child: BlocBuilder<LoginViewmodel, LoginState>(
+                          buildWhen: (previous, current) =>
+                              previous.loginStete.isLoading !=
+                              current.loginStete.isLoading,
+                          builder: (context, state) {
+                            final isLoding = state.loginStete.isLoading;
+                            return ElevatedButton(
+                              onPressed: isLoding
+                                  ? null
+                                  : () {
+                                      if (_formKey.currentState!.validate()) {
+                                        context
+                                            .read<LoginViewmodel>()
+                                            .loginOnEvent(
+                                              LoginOnPressedEvent(
+                                                email: _emailCtrl.text,
+                                                password: _passwordCtrl.text,
+                                                rememberMe: _rememberMe.value,
+                                              ),
+                                            );
+                                      }
+                                    },
+                              child: isLoding
+                                  ? const Center(
+                                      child: CircularProgressIndicator(),
+                                    )
+                                  : Text(AppConstants.login),
+                            );
+                          },
+                        ),
+                      ),
+                      3,
+                    ),
+                    AppAnimations.loginFormItem(
+                      Text.rich(
+                        TextSpan(
+                          text: AppConstants.dontHaveAnAccount,
+                          style: AppTextStyles.regular16Black,
+                          children: [
+                            TextSpan(
+                              text: AppConstants.signUpTitle,
+                              style: AppTextStyles.medium16PrimaryUnderline,
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  context.go(AppConstants.signUpRoute);
+                                },
+                            ),
+                          ],
+                        ),
+                      ),
+                      4,
                     ),
                   ],
                 ),

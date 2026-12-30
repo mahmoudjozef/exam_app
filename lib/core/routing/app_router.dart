@@ -2,6 +2,7 @@ import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/features/auth/presentation/views/ScreenTest.dart';
 import 'package:exam_app/features/auth/presentation/views/reset_password_view.dart';
 import 'package:exam_app/features/exams/data/models/dto/check_questions_request.dart';
+import 'package:exam_app/features/exams/presentation/views/exam_review_view.dart';
 import 'package:exam_app/features/exams/presentation/views/exam_view.dart';
 import 'package:exam_app/features/exams/presentation/views/score_view.dart';
 import 'package:exam_app/features/profile/domain/entities/profile_entity.dart';
@@ -61,7 +62,36 @@ class AppRouter {
       ),
       GoRoute(
         path: AppConstants.examPath,
-        builder: (context, state) => ExamView(examId: state.extra as String),
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra is ExamDetailsArgs) {
+            return ExamView(examId: extra.examId, details: extra);
+          }
+          return ExamView(examId: extra as String);
+        },
+      ),
+      GoRoute(
+        path: AppConstants.scorePath,
+        builder: (context, state) {
+          final extra = state.extra;
+          if (extra
+              is ({
+                CheckQuestionsRequest request,
+                String examId,
+                ExamDetailsArgs? details,
+                int elapsedSeconds,
+              })) {
+            return ScoreView(
+              request: extra.request,
+              examId: extra.examId,
+              details: extra.details,
+              elapsedSeconds: extra.elapsedSeconds,
+            );
+          }
+          final args =
+              extra as ({CheckQuestionsRequest request, String examId});
+          return ScoreView(request: args.request, examId: args.examId);
+        },
       ),
       GoRoute(
         path: AppConstants.screentest,
@@ -93,22 +123,17 @@ class AppRouter {
       ),
       GoRoute(
         path: AppConstants.editProfilePath,
-        builder: (context, state) {
-          final user = state.extra as ProfileEntity;
-          return EditProfileView(user: user);
-        },
+        builder: (context, state) =>
+            EditProfileView(user: state.extra as ProfileEntity),
       ),
       GoRoute(
         path: AppConstants.changePasswordPath,
         builder: (context, state) => const ChangePasswordView(),
       ),
-
       GoRoute(
-        path: AppConstants.examPath,
-        builder: (context, state) {
-          final args = state.extra as ScoreArgs;
-          return ScoreView(request: args.request, examId: args.examId);
-        },
+        path: AppConstants.answersPath,
+        builder: (context, state) =>
+            ExamReviewView(examId: state.extra as String),
       ),
     ],
   );

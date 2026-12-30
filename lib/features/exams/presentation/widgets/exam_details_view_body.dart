@@ -39,7 +39,7 @@ class ExamDetailsViewBody extends StatelessWidget {
                 const InstructionsList(),
                 SizedBox(height: 40.h),
                 CustomButton(text: AppConstants.startButton, onPressed: () {
-                  context.push(AppConstants.examPath , extra: args.examId);
+                  context.push(AppConstants.examPath, extra: args);
                 }),
               ],
             ),

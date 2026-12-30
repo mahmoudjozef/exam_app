@@ -1,4 +1,5 @@
 import 'package:exam_app/config/di/di.dart';
+import 'package:exam_app/core/animate/app_animations.dart';
 import 'package:exam_app/core/theme/app_colors.dart';
 import 'package:exam_app/core/utils/app_validation.dart';
 import 'package:exam_app/core/widgets/custom_button.dart';
@@ -53,7 +54,7 @@ class _ForgetPasswordViewBodyState
             );
 
             context.push(
-             AppConstants.emailVerificationPath,
+              AppConstants.emailVerificationPath,
               extra: _emailController.text,
             );
           }
@@ -66,69 +67,79 @@ class _ForgetPasswordViewBodyState
               children: [
                 SizedBox(height: 32.h),
 
-                const AuthHeader(
-                  title: AppConstants.forgetPasswordTitle,
-                  subtitle: AppConstants.forgetPasswordSubtitle,
+                AppAnimations.animateItem(
+                  const AuthHeader(
+                    title: AppConstants.forgetPasswordTitle,
+                    subtitle: AppConstants.forgetPasswordSubtitle,
+                  ),
+                  0,
                 ),
 
                 SizedBox(height: 24.h),
 
-                TextFormField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  validator: AppValidation.emailValidation,
-                  decoration: InputDecoration(
-                    labelText: AppConstants.emailLabel,
-                    hintText: AppConstants.emailHint,
+                AppAnimations.animateItem(
+                  TextFormField(
+                    controller: _emailController,
+                    keyboardType: TextInputType.emailAddress,
+                    validator: AppValidation.emailValidation,
+                    decoration: InputDecoration(
+                      labelText: AppConstants.emailLabel,
+                      hintText: AppConstants.emailHint,
+                    ),
                   ),
+                  1,
                 ),
 
                 SizedBox(height: 32.h),
 
-                BlocBuilder<ForgetPasswordCubit, ForgetPasswordState>(
-                  buildWhen: (previous, current) {
-                    return previous.sendEmailState.isLoading !=
-                        current.sendEmailState.isLoading ||
-                        previous.sendEmailState.errorMessage !=
-                            current.sendEmailState.errorMessage;
-                  },
-                  builder: (context, state) {
-                    final isLoading = state.sendEmailState.isLoading;
-                    final errorMessage =
-                        state.sendEmailState.errorMessage;
+                AppAnimations.animateItem(
+                  BlocBuilder<ForgetPasswordCubit, ForgetPasswordState>(
+                    buildWhen: (previous, current) {
+                      return previous.sendEmailState.isLoading !=
+                              current.sendEmailState.isLoading ||
+                          previous.sendEmailState.errorMessage !=
+                              current.sendEmailState.errorMessage;
+                    },
+                    builder: (context, state) {
+                      final isLoading = state.sendEmailState.isLoading;
+                      final errorMessage =
+                          state.sendEmailState.errorMessage;
 
-                    return Column(
-                      children: [
-                        if (errorMessage != null)
-                          Text(
-                            errorMessage,
-                            style: const TextStyle(color: Colors.red),
-                          ),
+                      return Column(
+                        children: [
+                          if (errorMessage != null)
+                            Text(
+                              errorMessage,
+                              style: const TextStyle(color: Colors.red),
+                            ),
 
-                        if (errorMessage != null)
-                          SizedBox(height: 8.h),
+                          if (errorMessage != null)
+                            SizedBox(height: 8.h),
 
-                        isLoading
-                            ? CircularProgressIndicator(
-                          color: AppColors.primaryColor,
-                        )
-                            : CustomButton(
-                          text: AppConstants.continueButton,
-                          onPressed: () {
-                            if (_globalKey.currentState!.validate()) {
-                              context
-                                  .read<ForgetPasswordCubit>()
-                                  .addEvent(
-                                SendEmailEvent(
-                                  _emailController.text.trim(),
+                          isLoading
+                              ? CircularProgressIndicator(
+                                  color: AppColors.primaryColor,
+                                )
+                              : CustomButton(
+                                  text: AppConstants.continueButton,
+                                  onPressed: () {
+                                    if (_globalKey.currentState!.validate()) {
+                                      context
+                                          .read<ForgetPasswordCubit>()
+                                          .addEvent(
+                                        SendEmailEvent(
+                                          _emailController.text.trim(),
+                                        ),
+                                      );
+                                    }
+                                  },
                                 ),
-                              );
-                            }
-                          },
-                        ),
-                      ],
-                    );
-                  },
+                        ],
+                      );
+                    },
+                  ),
+                  2,
+                  withScale: true,
                 ),
               ],
             ),

@@ -1,3 +1,5 @@
+import 'exam_details_args.dart';
+
 import 'dart:developer';
 
 import 'package:exam_app/config/di/di.dart';
@@ -16,8 +18,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 class ExamView extends StatefulWidget {
-  const ExamView({super.key, required this.examId});
+  const ExamView({super.key, required this.examId, this.details});
   final String examId;
+  final ExamDetailsArgs? details;
 
   @override
   State<ExamView> createState() => _ExamViewState();
@@ -66,7 +69,18 @@ class _ExamViewState extends State<ExamView> {
       child: BlocListener<ExamViewmodel, ExamState>(
         listener: (context, state) {
           if (state.scoreRequest != null) {
-            context.go(AppConstants.scorePath, extra: state.scoreRequest);
+            context.go(
+              AppConstants.scorePath,
+              extra: (
+                request: state.scoreRequest!,
+                examId: widget.examId,
+                details: widget.details,
+                elapsedSeconds:
+                    (state.scoreRequest!.time * 60 - state.remainingSeconds)
+                        .clamp(0, state.scoreRequest!.time * 60)
+                        .toInt(),
+              ),
+            );
             return;
           }
           if (state.errorMessage != null) {

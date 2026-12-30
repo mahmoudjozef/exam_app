@@ -8,24 +8,32 @@ import 'package:exam_app/features/exams/domain/entities/question_entity.dart';
 import 'package:exam_app/features/exams/domain/usecases/questions_usecase.dart';
 import 'package:exam_app/features/exams/presentation/cubit/questions/exam_events.dart';
 import 'package:exam_app/features/exams/presentation/cubit/questions/exam_state.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:injectable/injectable.dart';
 
+import '../../../domain/usecases/save_exam_review_usecase.dart';
+
 @injectable
 class ExamViewmodel extends Cubit<ExamState> {
   GetQuestionsUseCase _GetQuestionsUseCase;
-  ExamViewmodel(this._GetQuestionsUseCase) : super(ExamState());
+  final SaveExamReviewUseCase _saveExamReviewUseCase;
+  String _examId = '';
+
+  ExamViewmodel(this._GetQuestionsUseCase, this._saveExamReviewUseCase)
+      : super(ExamState());
   Timer? _timer;
-  
+
   @override
   Future<void> close() {
     _timer?.cancel();
-    _timer == null;
+    _timer = null;
     return super.close();
   }
 
   Future<void> _getQuestion(String examId) async {
+    _examId = examId;
     emit(state.copyWith(questionState: BaseState(isLoading: true)));
     final BaseResponse<List<QuestionEntity>> response =
         await _GetQuestionsUseCase(examId);
@@ -176,5 +184,13 @@ class ExamViewmodel extends Cubit<ExamState> {
     );
 
     emit(state.copyWith(scoreRequest: request));
+
+    unawaited(
+      _saveExamReviewUseCase(
+        examId: _examId,
+        questions: state.questionState.data ?? [],
+        selectedAnswers: state.selectedAnswers,
+      ),
+    );
   }
 }

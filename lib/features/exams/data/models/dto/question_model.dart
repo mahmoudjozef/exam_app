@@ -6,6 +6,10 @@ import 'exam_model.dart';
 import 'subject_model.dart';
 part 'question_model.g.dart';
 
+Set<String> parseKeys(String? value) =>
+    value?.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toSet() ??
+        {};
+
 @JsonSerializable(explicitToJson: true)
 class QuestionModel {
   @JsonKey(name: '_id')
@@ -41,5 +45,6 @@ class QuestionModel {
         : QuestionType.singleChoice,
     answers: (answers ?? []).map((a) => a.toDomain()).toList(),
     examDuration: exam?.duration ?? 10,
+    correctKeys: parseKeys(correct),
   );
 }
