@@ -79,7 +79,9 @@ class ScoreView extends StatelessWidget {
               ),
               CustomButton(
                 text: AppConstants.startAgain,
-                onPressed: () {},
+                onPressed: () {
+                  context.go(AppConstants.examPath, extra: examId);
+                },
                 isOutlined: true,
               ),
             ],
