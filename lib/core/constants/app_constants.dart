@@ -140,6 +140,11 @@ class AppConstants {
   
   //Hive
   static const String examResultsBox = 'exam_results';
+  static const String examHistoryBox = 'exam_history';
+  static const String saveExamHistoryError =
+      'We could not save your exam history.';
+  static const String loadExamHistoryError =
+      'We could not load your exam history.';
   static const int answerLocalModelTypeId = 1;
   static const int questionResultModelTypeId = 2;
   static const String saveExamReviewError =

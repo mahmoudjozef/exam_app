@@ -92,3 +92,55 @@ class QuestionResultLocalModelAdapter
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+class ExamHistoryLocalModelAdapter extends TypeAdapter<ExamHistoryLocalModel> {
+  @override
+  final typeId = 3;
+
+  @override
+  ExamHistoryLocalModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return ExamHistoryLocalModel(
+      examId: fields[0] as String,
+      examTitle: fields[1] as String,
+      subjectTitle: fields[2] as String,
+      completedAt: fields[3] as DateTime,
+      questionsCount: (fields[4] as num).toInt(),
+      correct: (fields[5] as num).toInt(),
+      wrong: (fields[6] as num).toInt(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, ExamHistoryLocalModel obj) {
+    writer
+      ..writeByte(7)
+      ..writeByte(0)
+      ..write(obj.examId)
+      ..writeByte(1)
+      ..write(obj.examTitle)
+      ..writeByte(2)
+      ..write(obj.subjectTitle)
+      ..writeByte(3)
+      ..write(obj.completedAt)
+      ..writeByte(4)
+      ..write(obj.questionsCount)
+      ..writeByte(5)
+      ..write(obj.correct)
+      ..writeByte(6)
+      ..write(obj.wrong);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ExamHistoryLocalModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}

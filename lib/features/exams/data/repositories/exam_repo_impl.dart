@@ -1,3 +1,5 @@
+import 'package:exam_app/features/exams/domain/entities/exam_history_entity.dart';
+import 'package:exam_app/features/exams/data/models/local/exam_history_local_model.dart';
 import 'package:exam_app/config/base_responce/base_responce.dart';
 import 'package:exam_app/features/exams/data/datasources/remote/exam_remote_datasource.dart';
 import 'package:exam_app/features/exams/data/models/dto/check_questions_request.dart';
@@ -114,6 +116,26 @@ class ExamRepoImpl implements ExamRepo {
       return ErrorBaseResponse.fromErrorMessage(
         AppConstants.loadExamReviewError,
       );
+    }
+  }
+
+  @override
+  Future<BaseResponse<bool>> saveHistory(ExamHistoryEntity history) async {
+    try {
+      await _localDataSource.saveHistory(ExamHistoryLocalModel.fromEntity(history));
+      return SuccessBaseResponse(data: true);
+    } catch (_) {
+      return ErrorBaseResponse.fromErrorMessage(AppConstants.saveExamHistoryError);
+    }
+  }
+
+  @override
+  Future<BaseResponse<List<ExamHistoryEntity>>> getHistory() async {
+    try {
+      final models = await _localDataSource.getHistory();
+      return SuccessBaseResponse(data: models.map((model) => model.toDomain()).toList());
+    } catch (_) {
+      return ErrorBaseResponse.fromErrorMessage(AppConstants.loadExamHistoryError);
     }
   }
 }

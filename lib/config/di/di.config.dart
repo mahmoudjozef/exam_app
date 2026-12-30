@@ -61,6 +61,12 @@ import '../../features/exams/data/datasources/local/exam_result_local_datasource
     as _i355;
 import '../../features/exams/data/datasources/remote/exam_remote_datasource.dart'
     as _i121;
+import '../../features/exams/data/models/local/exam_history_local_model.dart'
+    as _i356;
+import '../../features/exams/domain/usecases/save_exam_history_usecase.dart'
+    as _i357;
+import '../../features/exams/domain/usecases/get_exam_history_usecase.dart'
+    as _i358;
 import '../../features/exams/data/repositories/exam_repo_impl.dart' as _i52;
 import '../../features/exams/domain/repositories/exam_repo.dart' as _i1026;
 import '../../features/exams/domain/usecases/check_questions_usecase.dart'
@@ -101,6 +107,10 @@ extension GetItInjectableX on _i174.GetIt {
       () => hiveModule.examResultsBox,
       preResolve: true,
     );
+    await gh.lazySingletonAsync<_i919.Box<_i356.ExamHistoryLocalModel>>(
+      () => hiveModule.examHistoryBox,
+      preResolve: true,
+    );
     gh.lazySingleton<_i220.TokenManager>(() => _i220.TokenManager());
     gh.lazySingleton<_i558.FlutterSecureStorage>(
       () => storageModule.secureStorage,
@@ -109,7 +119,10 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i146.DummyForgetPasswordRemoteDataSourceImpl(),
     );
     gh.factory<_i354.ExamResultLocalDataSource>(
-      () => _i355.ExamResultLocalDataSourceImpl(gh<_i919.Box<List>>()),
+      () => _i355.ExamResultLocalDataSourceImpl(
+        gh<_i919.Box<List>>(),
+        gh<_i919.Box<_i356.ExamHistoryLocalModel>>(),
+      ),
     );
     gh.factory<_i814.AuthLocalDatasource>(
       () => _i89.AuthLocalDatasourceImpl(gh<_i558.FlutterSecureStorage>()),
@@ -140,6 +153,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i988.CheckGetQuestionsUseCase>(
       () => _i988.CheckGetQuestionsUseCase(gh<_i1026.ExamRepo>()),
+    );
+    gh.factory<_i357.SaveExamHistoryUseCase>(
+      () => _i357.SaveExamHistoryUseCase(gh<_i1026.ExamRepo>()),
+    );
+    gh.factory<_i358.GetExamHistoryUseCase>(
+      () => _i358.GetExamHistoryUseCase(gh<_i1026.ExamRepo>()),
     );
     gh.factory<_i453.GetExamReviewUseCase>(
       () => _i453.GetExamReviewUseCase(gh<_i1026.ExamRepo>()),
