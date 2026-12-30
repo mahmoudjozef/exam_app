@@ -6,5 +6,6 @@ import 'package:injectable/injectable.dart';
 abstract class HiveModule {
   @preResolve
   @lazySingleton
-  Future<Box> get examResultsBox => Hive.openBox(AppConstants.examResultsBox);
+  Future<Box<List>> get examResultsBox =>
+      Hive.openBox<List>(AppConstants.examResultsBox);
 }

@@ -97,7 +97,7 @@ extension GetItInjectableX on _i174.GetIt {
     final hiveModule = _$HiveModule();
     final storageModule = _$StorageModule();
     final dioModule = _$DioModule();
-    await gh.lazySingletonAsync<_i919.Box<dynamic>>(
+    await gh.lazySingletonAsync<_i919.Box<List>>(
       () => hiveModule.examResultsBox,
       preResolve: true,
     );
@@ -109,7 +109,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i146.DummyForgetPasswordRemoteDataSourceImpl(),
     );
     gh.factory<_i354.ExamResultLocalDataSource>(
-      () => _i355.ExamResultLocalDataSourceImpl(gh<_i919.Box<dynamic>>()),
+      () => _i355.ExamResultLocalDataSourceImpl(gh<_i919.Box<List>>()),
     );
     gh.factory<_i814.AuthLocalDatasource>(
       () => _i89.AuthLocalDatasourceImpl(gh<_i558.FlutterSecureStorage>()),

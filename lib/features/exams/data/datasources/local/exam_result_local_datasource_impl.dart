@@ -6,7 +6,7 @@ import 'exam_result_local_datasource.dart';
 
 @Injectable(as: ExamResultLocalDataSource)
 class ExamResultLocalDataSourceImpl implements ExamResultLocalDataSource {
-  final Box _box;
+  final Box<List> _box;
 
   ExamResultLocalDataSourceImpl(this._box);
 
@@ -18,7 +18,7 @@ class ExamResultLocalDataSourceImpl implements ExamResultLocalDataSource {
 
   @override
   Future<List<QuestionResultLocalModel>> getResult(String examId) async {
-    final data = _box.get(examId) as List?;
+    final data = _box.get(examId);
     return data?.cast<QuestionResultLocalModel>() ?? [];
   }
 }
