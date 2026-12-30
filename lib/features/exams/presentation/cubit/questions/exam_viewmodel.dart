@@ -25,6 +25,13 @@ class ExamViewmodel extends Cubit<ExamState> {
       : super(ExamState());
   Timer? _timer;
 
+  @override
+  Future<void> close() {
+    _timer?.cancel();
+    _timer = null;
+    return super.close();
+  }
+
   Future<void> _getQuestion(String examId) async {
     _examId = examId;
     emit(state.copyWith(questionState: BaseState(isLoading: true)));
