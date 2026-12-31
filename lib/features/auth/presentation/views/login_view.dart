@@ -3,6 +3,7 @@ import 'package:exam_app/core/animate/app_animations.dart';
 import 'package:exam_app/core/constants/app_constants.dart';
 import 'package:exam_app/core/constants/app_validation.dart';
 import 'package:exam_app/core/theme/app_text_styles.dart';
+import 'package:exam_app/demo/demo_mode.dart';
 import 'package:exam_app/features/auth/presentation/cubit/login/login_events.dart';
 import 'package:exam_app/features/auth/presentation/cubit/login/login_state.dart';
 import 'package:exam_app/features/auth/presentation/cubit/login/login_viewmodel.dart';
@@ -57,6 +58,29 @@ class _LoginViewState extends State<LoginView> {
                 child: Column(
                   spacing: 15,
                   children: [
+                    if (isDemoMode)
+                      SizedBox(
+                        width: 343,
+                        child: BlocBuilder<LoginViewmodel, LoginState>(
+                          buildWhen: (previous, current) =>
+                              previous.loginStete.isLoading !=
+                              current.loginStete.isLoading,
+                          builder: (context, state) => ElevatedButton(
+                            onPressed: state.loginStete.isLoading
+                                ? null
+                                : () => context
+                                    .read<LoginViewmodel>()
+                                    .loginOnEvent(
+                                      LoginOnPressedEvent(
+                                        email: 'demo@exam.app',
+                                        password: '',
+                                        rememberMe: false,
+                                      ),
+                                    ),
+                            child: const Text('Try demo as guest'),
+                          ),
+                        ),
+                      ),
                     //email
                     AppAnimations.loginFormItem(
                       TextFormField(
